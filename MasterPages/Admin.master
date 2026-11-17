@@ -1,0 +1,62 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs"
+    Inherits="WebApp.MasterPages.Admin" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">Khu quản trị</asp:ContentPlaceHolder></title>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body class="admin-body">
+<form id="form1" runat="server">
+
+    <header class="admin-head">
+        <a class="brand" href="<%= ResolveUrl("~/Default.aspx") %>">
+            <span class="brand-mark">TP</span>
+            <span class="brand-text"><strong>Khu quản trị</strong></span>
+        </a>
+        <div class="admin-acc">
+            <asp:Literal ID="ltNguoiDung" runat="server" />
+            <a class="btn btn-ghost" href="<%= ResolveUrl("~/Default.aspx") %>">Xem website</a>
+            <a class="btn btn-ghost" href="<%= ResolveUrl("~/Logout.aspx") %>">Đăng xuất</a>
+        </div>
+    </header>
+
+    <div class="admin-shell">
+        <%-- Menu chi hien muc hop voi vai tro. Day CHI la tien loi cho nguoi
+             dung, KHONG phai bien phap an toan: duong dan toi trang bi an van
+             go tay duoc, nen moi trang quan tri tu kiem quyen o dau vong doi
+             trang. --%>
+        <nav class="admin-nav" aria-label="Menu quản trị">
+            <asp:HyperLink ID="mnDonHang" runat="server"
+                           NavigateUrl="~/Admin/QLDonHang.aspx">Đơn hàng</asp:HyperLink>
+            <asp:HyperLink ID="mnLienHe" runat="server"
+                           NavigateUrl="~/Admin/QLLienHe.aspx">Liên hệ</asp:HyperLink>
+            <asp:HyperLink ID="mnSanPham" runat="server"
+                           NavigateUrl="~/Admin/QLSanPham.aspx">Sản phẩm</asp:HyperLink>
+            <asp:HyperLink ID="mnLoaiSanPham" runat="server"
+                           NavigateUrl="~/Admin/QLLoaiSanPham.aspx">Loại sản phẩm</asp:HyperLink>
+            <asp:HyperLink ID="mnLinhVuc" runat="server"
+                           NavigateUrl="~/Admin/QLLinhVuc.aspx">Lĩnh vực</asp:HyperLink>
+            <asp:HyperLink ID="mnTrangTinh" runat="server"
+                           NavigateUrl="~/Admin/QLTrangTinh.aspx">Trang giới thiệu</asp:HyperLink>
+            <asp:HyperLink ID="mnTin" runat="server"
+                           NavigateUrl="~/Admin/QLTin.aspx">Tin tức</asp:HyperLink>
+            <asp:HyperLink ID="mnBaoCao" runat="server"
+                           NavigateUrl="~/Admin/BaoCaoBanHang.aspx">Báo cáo</asp:HyperLink>
+            <asp:HyperLink ID="mnNguoiDung" runat="server"
+                           NavigateUrl="~/Admin/QLNguoiDung.aspx">Tài khoản</asp:HyperLink>
+        </nav>
+
+        <main class="admin-main">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </div>
+
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+</form>
+</body>
+</html>

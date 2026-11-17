@@ -1,0 +1,129 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs"
+    Inherits="WebApp.MasterPages.Site" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">Tân Phát</asp:ContentPlaceHolder></title>
+    <%-- CSS TU HOST trong Static/css. KHONG nhung tu Internet: mat mang luc
+         bao ve la trang mat sach dinh dang, ma loi do khong lien quan gi toi
+         chat luong bai lam. --%>
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+<form id="form1" runat="server">
+
+    <div class="topbar">
+        <div class="wrap topbar-in">
+            <span class="topbar-hotline">Hotline 1900 6868 &middot; Thứ Hai – Thứ Sáu, 8h00 – 17h30</span>
+            <span class="topbar-acc">
+                <asp:PlaceHolder ID="phChuaDangNhap" runat="server">
+                    <a href="<%= ResolveUrl("~/Login.aspx") %>">Đăng nhập</a>
+                    <a href="<%= ResolveUrl("~/Register.aspx") %>">Đăng ký</a>
+                </asp:PlaceHolder>
+                <asp:PlaceHolder ID="phDaDangNhap" runat="server" Visible="false">
+                    <asp:Literal ID="ltXinChao" runat="server" />
+                    <asp:HyperLink ID="lnkQuanTri" runat="server" Visible="false"
+                                   NavigateUrl="~/Admin/QLDonHang.aspx">Khu quản trị</asp:HyperLink>
+                    <a href="<%= ResolveUrl("~/Pages/DonCuaToi.aspx") %>">Đơn của tôi</a>
+                    <a href="<%= ResolveUrl("~/Logout.aspx") %>">Đăng xuất</a>
+                </asp:PlaceHolder>
+            </span>
+        </div>
+    </div>
+
+    <header class="site-head">
+        <div class="wrap head-in">
+            <a class="brand" href="<%= ResolveUrl("~/Default.aspx") %>">
+                <span class="brand-mark">TP</span>
+                <span class="brand-text">
+                    <strong>Tân Phát</strong>
+                    <small>Thiết bị công nghiệp &middot; Tự động hóa</small>
+                </span>
+            </a>
+
+            <div class="head-tool">
+                <div class="searchbox">
+                    <asp:TextBox ID="txtTimKiem" runat="server" CssClass="search-input"
+                                 placeholder="Tìm sản phẩm, mã SKU..." />
+                    <asp:Button ID="btnTimKiem" runat="server" CssClass="btn btn-primary"
+                                Text="Tìm" OnClick="btnTimKiem_Click" />
+                </div>
+                <a class="cart-link" href="<%= ResolveUrl("~/Pages/GioHang.aspx") %>">
+                    Giỏ hàng
+                    <span class="cart-count"><asp:Literal ID="ltSoGio" runat="server" /></span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <%-- Hai hang tach bach: hang tren la cac muc cua trang, hang duoi la cac
+         linh vuc hoat dong cua cong ty. Xep chung mot hang thi chin muc khong
+         du cho tren man hinh 1440 va hai muc cuoi bi cat mat. --%>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+        <div class="wrap">
+            <a href="<%= ResolveUrl("~/Default.aspx") %>">Trang chủ</a>
+            <a href="<%= ResolveUrl("~/Pages/TrangTinh.aspx?trang=gioi-thieu") %>">Giới thiệu</a>
+            <a href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Sản phẩm</a>
+            <a href="<%= ResolveUrl("~/Pages/DanhSachTin.aspx") %>">Tin tức</a>
+            <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Liên hệ</a>
+        </div>
+    </nav>
+
+    <nav class="linhvuc-nav" aria-label="Lĩnh vực hoạt động">
+        <div class="wrap">
+            <span class="nhan-hang">Lĩnh vực</span>
+            <asp:Repeater ID="rptLinhVuc" runat="server">
+                <ItemTemplate>
+                    <a href='<%# ResolveUrl("~/Pages/ChiTietLinhVuc.aspx?lv=") + Eval("DuongDan") %>'>
+                        <%# Server.HtmlEncode(Eval("TenLinhVuc").ToString()) %></a>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+    </nav>
+
+    <main class="wrap site-main">
+        <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap foot-grid">
+            <div>
+                <span class="brand-mark">TP</span>
+                <p><strong>Công ty Cổ phần Thiết bị Công nghiệp Tân Phát</strong></p>
+                <p>Nhà máy: KCN Yên Mỹ, Hưng Yên<br />
+                   Văn phòng: Tầng 4, số 12 Lê Thánh Tông, Hà Nội</p>
+                <p>Hotline 1900 6868 &middot; info@tanphat.example</p>
+            </div>
+            <div>
+                <h4>Về công ty</h4>
+                <asp:Repeater ID="rptTrangTinh" runat="server">
+                    <ItemTemplate>
+                        <a href='<%# ResolveUrl("~/Pages/TrangTinh.aspx?trang=") + Eval("DuongDan") %>'>
+                            <%# Server.HtmlEncode(Eval("TieuDe").ToString()) %></a>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </div>
+            <div>
+                <h4>Khách hàng</h4>
+                <a href="<%= ResolveUrl("~/Pages/TraCuuDon.aspx") %>">Tra cứu đơn hàng</a>
+                <a href="<%= ResolveUrl("~/Pages/DonCuaToi.aspx") %>">Đơn của tôi</a>
+                <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Gửi liên hệ</a>
+            </div>
+            <div>
+                <h4>Về bài tập</h4>
+                <p>Đề 10 – Website thông tin điện tử cho công ty<br />
+                   Bài tập lớn môn IT15<br />
+                   Nhóm 10 – Lớp IT15.056</p>
+                <p>&copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+</form>
+</body>
+</html>

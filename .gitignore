@@ -1,0 +1,12 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Ket qua build
+bin/
+obj/
+
+# Log / tam
+*.log
+*.tmp
