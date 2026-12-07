@@ -68,7 +68,7 @@ namespace WebApp.BLL
             }
             catch (System.Data.SqlClient.SqlException ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 error = ex.Number == 2601 || ex.Number == 2627
                         ? "Đường dẫn này đã được dùng cho chuyên mục khác."
                         : "Không lưu được chuyên mục.";
@@ -102,7 +102,7 @@ namespace WebApp.BLL
             }
             catch (System.Data.SqlClient.SqlException ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 error = ex.Number == 2601 || ex.Number == 2627
                         ? "Đường dẫn này đã được dùng cho chuyên mục khác."
                         : "Không lưu được chuyên mục.";
@@ -288,7 +288,7 @@ namespace WebApp.BLL
 
         private static string LoiSql(System.Data.SqlClient.SqlException ex)
         {
-            System.Diagnostics.Debug.WriteLine(ex);
+            WebApp.Helpers.LogHelper.Loi(ex);
             if (ex.Number == 2601 || ex.Number == 2627)
                 return "Đường dẫn này đã được dùng cho bài viết khác.";
             return "Không lưu được bài viết. Vui lòng thử lại.";

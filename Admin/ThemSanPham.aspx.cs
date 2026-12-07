@@ -214,7 +214,7 @@ namespace WebApp.Admin
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 ShowMessage("Không lưu được sản phẩm. Vui lòng thử lại.", false);
             }
         }
@@ -264,7 +264,7 @@ namespace WebApp.Admin
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 loi = "Không đọc được tệp ảnh.";
                 return null;
             }
@@ -292,7 +292,7 @@ namespace WebApp.Admin
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 loi = "Không lưu được ảnh lên máy chủ.";
                 return null;
             }
@@ -334,7 +334,7 @@ namespace WebApp.Admin
         private void ShowMessage(string message, bool success)
         {
             pnlMessage.Visible = true;
-            pnlMessage.CssClass = success ? "alert alert-ok" : "alert alert-error";
+            pnlMessage.CssClass = success ? "tp-alert tp-alert-ok" : "tp-alert tp-alert-error";
             ltMessage.Text = ValidationHelper.Clean(message);
         }
     }

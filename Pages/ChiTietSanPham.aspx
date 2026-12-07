@@ -12,7 +12,7 @@
         <asp:Literal ID="ltBreadcrumb" runat="server" />
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -69,18 +69,18 @@
                     <div class="so-luong-box">
                         <asp:Label runat="server" AssociatedControlID="txtSoLuong"
                                    CssClass="lbl" Style="margin:0;" Text="Số lượng" />
-                        <asp:TextBox ID="txtSoLuong" runat="server" CssClass="form-control"
+                        <asp:TextBox ID="txtSoLuong" runat="server" CssClass="tp-input"
                                      TextMode="Number" Text="1" />
                     </div>
-                    <asp:Button ID="btnThemGio" runat="server" CssClass="btn btn-primary"
+                    <asp:Button ID="btnThemGio" runat="server" data-mot-lan="" CssClass="tp-btn tp-btn-primary"
                                 Text="Thêm vào giỏ hàng" OnClick="btnThemGio_Click"
                                 Style="width:100%;" />
-                    <a class="btn" style="width:100%; margin-top:8px; text-align:center;"
+                    <a class="tp-btn" style="width:100%; margin-top:8px; text-align:center;"
                        href="<%= ResolveUrl("~/Pages/GioHang.aspx") %>">Xem giỏ hàng</a>
                 </asp:Panel>
 
                 <asp:Panel ID="pnlHetHang" runat="server" Visible="false"
-                           CssClass="alert alert-error" Style="margin:14px 0 0;">
+                           CssClass="tp-alert tp-alert-error" Style="margin:14px 0 0;">
                     Sản phẩm tạm hết hàng. Vui lòng
                     <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">liên hệ</a>
                     để được thông báo khi có hàng.

@@ -11,11 +11,11 @@
         <asp:Literal ID="ltBreadcrumb" runat="server" />
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert alert-error">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert tp-alert-error">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
-    <asp:Panel ID="pnlTrang" runat="server" CssClass="card" Style="max-width:860px;">
+    <asp:Panel ID="pnlTrang" runat="server" CssClass="tp-card" Style="max-width:860px;">
         <h1><asp:Literal ID="ltTieuDe" runat="server" /></h1>
 
         <%-- Noi dung do admin soan trong khu quan tri, ket xuat HTML NGUYEN

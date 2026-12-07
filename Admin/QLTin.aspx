@@ -8,11 +8,11 @@
     <div class="card-head" style="margin:0 0 18px; border:1px solid var(--vien);
                                   border-radius:var(--goc);">
         <h1>Tin tức</h1>
-        <a class="btn btn-primary" href="<%= ResolveUrl("~/Admin/ThemTin.aspx") %>">
+        <a class="tp-btn tp-btn-primary" href="<%= ResolveUrl("~/Admin/ThemTin.aspx") %>">
             + Viết bài mới</a>
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -20,14 +20,14 @@
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="ddlChuyenMuc"
                        CssClass="lbl" Text="Chuyên mục" />
-            <asp:DropDownList ID="ddlChuyenMuc" runat="server" CssClass="form-control"
+            <asp:DropDownList ID="ddlChuyenMuc" runat="server" CssClass="tp-input"
                               AutoPostBack="true"
                               OnSelectedIndexChanged="ddlLoc_SelectedIndexChanged" />
         </div>
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="ddlTrangThai"
                        CssClass="lbl" Text="Trạng thái" />
-            <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="form-control"
+            <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="tp-input"
                               AutoPostBack="true"
                               OnSelectedIndexChanged="ddlLoc_SelectedIndexChanged">
                 <asp:ListItem Value="" Text="Tất cả" />
@@ -38,16 +38,16 @@
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="txtTuKhoa"
                        CssClass="lbl" Text="Tiêu đề" />
-            <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="form-control"
+            <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="tp-input"
                          MaxLength="200" />
         </div>
         <div class="form-group">
-            <asp:Button ID="btnLoc" runat="server" CssClass="btn btn-thep"
+            <asp:Button ID="btnLoc" runat="server" CssClass="tp-btn tp-btn-steel"
                         Text="Áp dụng" OnClick="btnLoc_Click" />
         </div>
     </div>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="table-scroll">
             <asp:GridView ID="gvTin" runat="server" AutoGenerateColumns="false"
                           CssClass="grid" GridLines="None" UseAccessibleHeader="true"
@@ -73,10 +73,10 @@
                     <asp:TemplateField HeaderText="">
                         <ItemStyle CssClass="giua" />
                         <ItemTemplate>
-                            <asp:HyperLink runat="server" CssClass="btn btn-nho"
+                            <asp:HyperLink runat="server" CssClass="tp-btn tp-btn-small"
                                 NavigateUrl='<%# "~/Admin/ThemTin.aspx?ma=" + Eval("MaTin") %>'>
                                 Sửa</asp:HyperLink>
-                            <asp:LinkButton ID="lbXoa" runat="server" CssClass="btn btn-nho btn-nguy"
+                            <asp:LinkButton ID="lbXoa" runat="server" CssClass="tp-btn tp-btn-small tp-btn-danger"
                                             Text="Xóa" CommandName="Xoa"
                                             CommandArgument='<%# Eval("MaTin") %>'
                                             OnClientClick="return confirm('Xóa bài viết này?');" />
@@ -91,19 +91,19 @@
         </asp:Panel>
 
         <asp:Panel ID="pnlPager" runat="server" Visible="false" CssClass="pager">
-            <asp:LinkButton ID="lbPrev" runat="server" CssClass="btn btn-nho"
+            <asp:LinkButton ID="lbPrev" runat="server" CssClass="tp-btn tp-btn-small"
                             Text="← Trang trước" OnClick="lbPrev_Click" />
             <span><asp:Literal ID="ltTrang" runat="server" /></span>
-            <asp:LinkButton ID="lbNext" runat="server" CssClass="btn btn-nho"
+            <asp:LinkButton ID="lbNext" runat="server" CssClass="tp-btn tp-btn-small"
                             Text="Trang sau →" OnClick="lbNext_Click" />
         </asp:Panel>
     </div>
 
     <%-- ---------------- Chuyen muc tin ---------------- --%>
-    <div class="card">
+    <div class="tp-card">
         <div class="card-head">
             <h2>Chuyên mục tin</h2>
-            <asp:Button ID="btnThemCM" runat="server" CssClass="btn btn-nho"
+            <asp:Button ID="btnThemCM" runat="server" CssClass="tp-btn tp-btn-small"
                         Text="Thêm mới" CausesValidation="false"
                         OnClick="btnThemCM_Click" />
         </div>
@@ -131,10 +131,10 @@
                     <asp:TemplateField HeaderText="">
                         <ItemStyle CssClass="giua" />
                         <ItemTemplate>
-                            <asp:LinkButton ID="lbSuaCM" runat="server" CssClass="btn btn-nho"
+                            <asp:LinkButton ID="lbSuaCM" runat="server" CssClass="tp-btn tp-btn-small"
                                             Text="Sửa" CommandName="SuaCM"
                                             CommandArgument='<%# Eval("MaChuyenMuc") %>' />
-                            <asp:LinkButton ID="lbXoaCM" runat="server" CssClass="btn btn-nho btn-nguy"
+                            <asp:LinkButton ID="lbXoaCM" runat="server" CssClass="tp-btn tp-btn-small tp-btn-danger"
                                             Text="Xóa" CommandName="XoaCM"
                                             CommandArgument='<%# Eval("MaChuyenMuc") %>'
                                             OnClientClick="return confirm('Xóa chuyên mục này?');" />
@@ -148,19 +148,19 @@
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtTenCM"
                            CssClass="lbl" Text="Tên chuyên mục" />
-                <asp:TextBox ID="txtTenCM" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtTenCM" runat="server" CssClass="tp-input"
                              MaxLength="150" />
             </div>
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtDuongDanCM"
                            CssClass="lbl" Text="Đường dẫn" />
-                <asp:TextBox ID="txtDuongDanCM" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtDuongDanCM" runat="server" CssClass="tp-input"
                              MaxLength="180" />
             </div>
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtThuTuCM"
                            CssClass="lbl" Text="Thứ tự" />
-                <asp:TextBox ID="txtThuTuCM" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtThuTuCM" runat="server" CssClass="tp-input"
                              TextMode="Number" Text="0" />
             </div>
             <div class="form-group">
@@ -170,7 +170,7 @@
         </div>
 
         <div class="form-actions">
-            <asp:Button ID="btnLuuCM" runat="server" CssClass="btn btn-primary"
+            <asp:Button ID="btnLuuCM" runat="server" data-mot-lan="" CssClass="tp-btn tp-btn-primary"
                         Text="Lưu chuyên mục" CausesValidation="false"
                         OnClick="btnLuuCM_Click" />
         </div>

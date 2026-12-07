@@ -7,7 +7,7 @@
 
     <h1>Báo cáo bán hàng</h1>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -27,21 +27,21 @@
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="txtTuNgay"
                        CssClass="lbl" Text="Từ ngày" />
-            <asp:TextBox ID="txtTuNgay" runat="server" CssClass="form-control"
+            <asp:TextBox ID="txtTuNgay" runat="server" CssClass="tp-input"
                          TextMode="Date" />
         </div>
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="txtDenNgay"
                        CssClass="lbl" Text="Đến ngày" />
-            <asp:TextBox ID="txtDenNgay" runat="server" CssClass="form-control"
+            <asp:TextBox ID="txtDenNgay" runat="server" CssClass="tp-input"
                          TextMode="Date" />
         </div>
         <div class="form-group">
-            <asp:Button ID="btnXem" runat="server" CssClass="btn btn-thep"
+            <asp:Button ID="btnXem" runat="server" CssClass="tp-btn tp-btn-steel"
                         Text="Xem báo cáo" OnClick="btnXem_Click" />
         </div>
         <div class="form-group">
-            <asp:Button ID="btnXuatCsv" runat="server" CssClass="btn btn-primary"
+            <asp:Button ID="btnXuatCsv" runat="server" CssClass="tp-btn tp-btn-primary"
                         Text="Xuất CSV" OnClick="btnXuatCsv_Click" />
         </div>
     </div>
@@ -50,7 +50,7 @@
         Doanh thu chỉ tính đơn <strong>đã giao</strong>. Đơn đã hủy và đơn chưa
         giao không được tính: khách chưa nhận hàng thì tiền chưa chắc về.</p>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="card-head"><h2>Doanh thu theo tháng</h2></div>
         <div class="table-scroll">
             <asp:GridView ID="gvThang" runat="server" AutoGenerateColumns="false"
@@ -81,7 +81,7 @@
         </asp:Panel>
     </div>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="card-head"><h2>Sản phẩm bán chạy</h2></div>
         <div class="table-scroll">
             <asp:GridView ID="gvTop" runat="server" AutoGenerateColumns="false"

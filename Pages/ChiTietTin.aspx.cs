@@ -64,7 +64,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 pnlTin.Visible = false;
                 ShowLoi("Không tải được bài viết. Vui lòng thử lại sau.");
                 return false;
@@ -129,7 +129,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
             }
         }
 

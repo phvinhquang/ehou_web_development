@@ -40,7 +40,7 @@ namespace WebApp
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 HienLoi("Không tải được dữ liệu trang chủ. Vui lòng thử lại sau.");
             }
         }

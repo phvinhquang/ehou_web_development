@@ -1,0 +1,8 @@
+Bootstrap v5.2.3 (bootstrap.min.css, bootstrap.bundle.min.js)
+https://getbootstrap.com/
+Copyright 2011-2022 The Bootstrap Authors
+Copyright 2011-2022 Twitter, Inc.
+Licensed under the MIT License: https://github.com/twbs/bootstrap/blob/main/LICENSE
+
+Vendored locally (no CDN dependency); files copied unmodified from the
+TracNghiemTrucTuyen project already present in this repository.

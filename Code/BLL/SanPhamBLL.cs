@@ -272,7 +272,7 @@ namespace WebApp.BLL
 
         private static string LoiSql(System.Data.SqlClient.SqlException ex)
         {
-            System.Diagnostics.Debug.WriteLine(ex);
+            WebApp.Helpers.LogHelper.Loi(ex);
 
             /* 2601/2627 = vi pham rang buoc UNIQUE. Doi thanh cau tieng Viet
                thay vi de thong bao cua SQL Server lo ra ten bang, ten chi muc. */

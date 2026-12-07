@@ -11,20 +11,20 @@
         <span>3. Hoàn tất</span>
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
     <asp:Panel ID="pnlTrong" runat="server" Visible="false" CssClass="trong">
         <p>Giỏ hàng đang trống.</p>
-        <a class="btn btn-primary" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">
+        <a class="tp-btn tp-btn-primary" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">
             Xem sản phẩm</a>
     </asp:Panel>
 
     <asp:Panel ID="pnlGio" runat="server">
         <div class="gio-layout">
 
-            <div class="card" style="margin:0;">
+            <div class="tp-card" style="margin:0;">
                 <div class="table-scroll">
                     <asp:GridView ID="gvGio" runat="server" AutoGenerateColumns="false"
                                   CssClass="grid" GridLines="None" UseAccessibleHeader="true"
@@ -47,7 +47,7 @@
                             <asp:TemplateField HeaderText="Số lượng">
                                 <ItemStyle CssClass="giua" />
                                 <ItemTemplate>
-                                    <asp:TextBox ID="txtSoLuong" runat="server" CssClass="form-control"
+                                    <asp:TextBox ID="txtSoLuong" runat="server" CssClass="tp-input"
                                                  TextMode="Number" Style="width:78px; text-align:center;"
                                                  Text='<%# Eval("SoLuong") %>' />
                                 </ItemTemplate>
@@ -63,7 +63,7 @@
                             <asp:TemplateField HeaderText="">
                                 <ItemStyle CssClass="giua" />
                                 <ItemTemplate>
-                                    <asp:LinkButton ID="lbBo" runat="server" CssClass="btn btn-nho btn-nguy"
+                                    <asp:LinkButton ID="lbBo" runat="server" CssClass="tp-btn tp-btn-small tp-btn-danger"
                                                     Text="Bỏ" CommandName="Bo"
                                                     CommandArgument='<%# Eval("MaSanPham") %>'
                                                     OnClientClick="return confirm('Bỏ sản phẩm này khỏi giỏ hàng?');" />
@@ -74,12 +74,12 @@
                 </div>
 
                 <div class="form-actions">
-                    <asp:Button ID="btnCapNhat" runat="server" CssClass="btn btn-thep"
+                    <asp:Button ID="btnCapNhat" runat="server" data-mot-lan="" CssClass="tp-btn tp-btn-steel"
                                 Text="Cập nhật số lượng" OnClick="btnCapNhat_Click" />
-                    <asp:Button ID="btnXoaHet" runat="server" CssClass="btn"
+                    <asp:Button ID="btnXoaHet" runat="server" data-mot-lan="" CssClass="tp-btn"
                                 Text="Xóa toàn bộ giỏ" OnClick="btnXoaHet_Click"
                                 OnClientClick="return confirm('Xóa toàn bộ giỏ hàng?');" />
-                    <a class="btn" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">
+                    <a class="tp-btn" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">
                         Tiếp tục mua</a>
                 </div>
             </div>
@@ -97,7 +97,7 @@
                     <span>Tổng tiền</span>
                     <span><asp:Literal ID="ltTongTien" runat="server" /></span>
                 </div>
-                <asp:Button ID="btnThanhToan" runat="server" CssClass="btn btn-primary"
+                <asp:Button ID="btnThanhToan" runat="server" CssClass="tp-btn tp-btn-primary"
                             Text="Tiến hành đặt hàng" Style="width:100%; margin-top:14px;"
                             OnClick="btnThanhToan_Click" />
                 <p class="help" style="margin-top:10px;">

@@ -52,7 +52,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 pnlLinhVuc.Visible = false;
                 ShowLoi("Không tải được nội dung. Vui lòng thử lại sau.");
             }
@@ -92,7 +92,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
             }
         }
 

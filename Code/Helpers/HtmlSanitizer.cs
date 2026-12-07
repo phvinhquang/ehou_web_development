@@ -137,6 +137,17 @@ namespace WebApp.Helpers
             @"<\s*(/?)\s*([a-zA-Z][a-zA-Z0-9]*)((?:[^>""']|""[^""]*""|'[^']*')*)>",
             RegexOptions.Compiled);
 
+        // Mot the HOAN CHINH (co dau > dong) HOAC mot dau '<' le loi.
+        // Dau '<' le loi la the do dang / khong co '>' dong, vi du
+        //     <img src=x onerror=alert(1)//
+        // MotThe khong khop no nen truoc day no lot nguyen van ra dau ra;
+        // khi chen vao trang, dau '>' cua the ke tiep dong no lai va
+        // onerror chay (stored XSS). Nay moi '<' khong thuoc mot the hop le
+        // deu bi ma hoa thanh &lt; va chi hien thi nhu van ban.
+        private static readonly Regex TheHoacDauNhonLe = new Regex(
+            @"<\s*(/?)\s*([a-zA-Z][a-zA-Z0-9]*)((?:[^>""']|""[^""]*""|'[^']*')*)>|<",
+            RegexOptions.Compiled);
+
         private static readonly Regex MotThuocTinh = new Regex(
             @"([a-zA-Z_:][a-zA-Z0-9_:.\-]*)\s*=\s*(""[^""]*""|'[^']*'|[^\s""'>]+)",
             RegexOptions.Compiled);
@@ -169,7 +180,9 @@ namespace WebApp.Helpers
             s = ChuThichHtml.Replace(s, string.Empty);
 
             // 3. Duyet tung the con lai, giu the trong danh sach trang
-            s = MotThe.Replace(s, LocMotThe);
+            // Dau '<' khong thuoc the hop le -> ma hoa (xem TheHoacDauNhonLe)
+            s = TheHoacDauNhonLe.Replace(s, m =>
+                m.Groups[2].Success ? LocMotThe(m) : "&lt;");
 
             return s.Trim();
         }

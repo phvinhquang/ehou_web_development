@@ -50,13 +50,15 @@ Mọi chức năng khác đi theo đúng khuôn này — đọc hiểu một lu�
 |---|---|
 | `Default.aspx` | Trang chủ (sản phẩm nổi bật, tin mới) |
 | `Login`, `Register`, `Logout`, `Error` `.aspx` | Đăng nhập (có "ghi nhớ"), đăng ký, đăng xuất, trang lỗi |
-| `Pages/` | Trang công khai: `DanhSachSanPham`, `ChiTietSanPham`, `GioHang`, `ThanhToan`, `TraCuuDon`, `DonCuaToi`, `DanhSachTin`, `ChiTietTin`, `ChiTietLinhVuc`, `TrangTinh`, `LienHe` |
+| `Global.asax` (+ `.cs`) | Sự kiện mức ứng dụng: `Application_Error` ghi mọi lỗi chưa bắt ra log (bỏ qua 404) |
+| `Pages/` | Trang công khai: `DanhSachSanPham`, `ChiTietSanPham`, `GioHang`, `ThanhToan`, `TraCuuDon`, `DonCuaToi`, `DanhSachTin`, `ChiTietTin`, `ChiTietLinhVuc`, `TrangTinh`, `LienHe`; cần đăng nhập: `DoiMatKhau` (đổi mật khẩu) |
 | `Admin/` | Trang quản trị (bảng phân quyền bên dưới) |
 | `MasterPages/` | `Site.master` (giao diện khách), `Admin.master` (giao diện quản trị) |
 | `Code/BLL`, `Code/DAL`, `Code/Models` | 3 tầng như trên |
-| `Code/Helpers/` | `AuthGuard` (phân quyền), `BasePage` (lớp cha mọi trang), `DBConnection`, `SecurityHelper` (băm mật khẩu), `HtmlSanitizer` (lọc HTML), `ValidationHelper`, `HienThi` (định dạng tiền / nhãn trạng thái), `GridHelper` (sắp xếp GridView), `AnhHelper` (thẻ ảnh) |
+| `Code/Helpers/` | `AuthGuard` (phân quyền), `BasePage` (lớp cha mọi trang), `DBConnection`, `SecurityHelper` (băm mật khẩu), `HtmlSanitizer` (lọc HTML), `ValidationHelper`, `HienThi` (định dạng tiền / nhãn trạng thái), `GridHelper` (sắp xếp GridView), `AnhHelper` (thẻ ảnh), `LogHelper` (ghi log lỗi), `VersionHelper` (gắn `?v=` chống cache CSS/JS) |
 | `Database/` | 3 script SQL (tạo CSDL → SP → dữ liệu mẫu) |
-| `Static/` | `css/site.css`, `images/` (nguồn ảnh: `NGUON_ANH.md`) |
+| `Static/` | `css/site.css` (giao diện tự viết, class tiền tố `tp-`), `css/vendor/bootstrap.min.css`, `js/site.js`, `js/vendor/bootstrap.bundle.min.js`, `images/` (có `logo.png`; nguồn ảnh: `NGUON_ANH.md`) |
+| `App_Data/Logs/` | Log lỗi theo ngày `yyyy-MM-dd.log` (tự xoá tệp cũ hơn 30 ngày; IIS không phục vụ thư mục này ra ngoài) |
 | `Web.config` | Chuỗi kết nối `AppDB`, xác thực Forms, session, bảo mật |
 
 ## 5. Vai trò & phân quyền
@@ -71,10 +73,23 @@ Kiểm tra ở **server** bằng `AuthGuard.RequireRole(...)` đầu `Page_Load`
 | `QLTin`, `ThemTin`, `QLLinhVuc`, `QLTrangTinh` | ✔ | |
 | `QLNguoiDung`, `BaoCaoBanHang` | ✔ | |
 
-KhachHang: đặt hàng, xem `DonCuaToi`. Khách chưa đăng nhập vẫn xem sản phẩm, đặt hàng, tra cứu đơn bằng mã, gửi liên hệ.
+KhachHang: đặt hàng, xem `DonCuaToi`. Mọi vai trò đã đăng nhập: `DoiMatKhau` (`AuthGuard.RequireLogin()`).
+Khách chưa đăng nhập vẫn xem sản phẩm, đặt hàng, tra cứu đơn bằng mã, gửi liên hệ.
 
 Đăng nhập lưu vào `Session` (`UserID`, `Username`, `FullName`, `Role`). "Ghi nhớ đăng nhập" phát thêm cookie Forms
 chỉ chứa username; `BasePage.KhoiPhucPhienTuVe` đọc lại vai trò từ CSDL khi session hết hạn.
+
+Các lớp bảo vệ thêm quanh đăng nhập (đều trong `Code/Helpers/AuthGuard.cs`, `BasePage.cs`):
+
+| Cơ chế | Làm gì |
+|---|---|
+| Token `auth_tok` (chống session fixation) | Mỗi lần đăng nhập sinh token ngẫu nhiên, lưu vào Session **và** cookie HttpOnly `auth_tok`. `IsLoggedIn` chỉ đúng khi hai giá trị khớp — biết SessionID thôi chưa đủ chiếm phiên |
+| `DangNhapThrottle` (chống dò mật khẩu) | Sai 5 lần / 15 phút → khoá cặp (IP, tài khoản) 15 phút; một IP sai 30 lần → khoá IP. Lưu trong bộ nhớ, mất khi khởi động lại web |
+| `BasePage.RaisePostBackEvent` | Khi `AuthGuard` đã chặn và chuyển hướng, bỏ qua mọi sự kiện postback (Click, RowCommand…) — tránh POST tự chế chạy được handler ở trang không có quyền |
+| Thứ tự kiểm tra trong `UserBLL.Login` | Kiểm tra mật khẩu **trước**, rồi mới báo "tài khoản bị khoá" — người ngoài không dò được tài khoản nào đang bị khoá |
+
+Đổi mật khẩu: `Pages/DoiMatKhau.aspx` → `UserBLL.DoiMatKhau` (bắt buộc nhập đúng mật khẩu cũ, sinh salt mới)
+→ `UserDAL.DoiMatKhau` → `sp_User_DoiMatKhau`.
 
 ## 6. Cơ sở dữ liệu `WebCongTyDB`
 

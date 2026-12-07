@@ -7,11 +7,17 @@
 | Visual Studio (2019 trở lên) | Có | Cài workload **ASP.NET and web development** |
 | .NET Framework 4.8 Developer Pack | Có | Thường đi kèm workload trên |
 | IIS Express | Có | Đi kèm Visual Studio |
-| SQL Server (Express / Developer) | Có | Instance mặc định `MSSQLSERVER` (vì chuỗi kết nối dùng `Data Source=.`) |
+| SQL Server (Express / Developer) | Có | Máy hiện tại: SQL Server 2025 **Express**, instance có tên `.\SQLEXPRESS` |
 | SSMS hoặc `sqlcmd` | Có | Để chạy 3 script trong `Database/` |
 
-> Dùng **SQL Server Express có tên instance** (ví dụ `.\SQLEXPRESS`)? → sửa `Data Source=.` thành `Data Source=.\SQLEXPRESS`
-> trong `Web.config`, và thêm `-S .\SQLEXPRESS` khi chạy sqlcmd. **Không** đổi tên chuỗi kết nối `AppDB`.
+> **Tên instance phải khớp giữa `Web.config` và lệnh `sqlcmd`:**
+>
+> | SQL Server cài kiểu | `Data Source` trong `Web.config` | `sqlcmd -S` |
+> |---|---|---|
+> | Instance có tên (Express) — **máy hiện tại** | `.\SQLEXPRESS` | `-S .\SQLEXPRESS` |
+> | Instance mặc định (`MSSQLSERVER`) | `.` | `-S .` |
+>
+> **Không** đổi tên chuỗi kết nối `AppDB`. Đề yêu cầu bản **nộp bài** dùng `Data Source=.` — nhớ đổi lại trước khi nộp.
 
 ## 2. Bật SQL Server
 
@@ -19,19 +25,19 @@ Dịch vụ SQL Server trên máy đang để chế độ **Manual** (không t�
 Mở **PowerShell bằng quyền Administrator** rồi chạy:
 
 ```powershell
-Start-Service MSSQLSERVER
+Start-Service 'MSSQL$SQLEXPRESS'      # instance mặc định thì: Start-Service MSSQLSERVER
 ```
 
-(Hoặc: `Win + R` → `services.msc` → *SQL Server (MSSQLSERVER)* → Start. Muốn tự chạy: Startup type = Automatic.)
+(Hoặc: `Win + R` → `services.msc` → *SQL Server (SQLEXPRESS)* → Start. Muốn tự chạy: Startup type = Automatic.)
 
 ## 3. Tạo cơ sở dữ liệu
 
 Chạy **đúng thứ tự** (từ thư mục gốc dự án):
 
 ```powershell
-sqlcmd -S . -E -C -i Database\01_CreateDatabase.sql
-sqlcmd -S . -E -C -i Database\02_StoredProcedures.sql
-sqlcmd -S . -E -C -i Database\03_SeedData.sql
+sqlcmd -S .\SQLEXPRESS -E -C -i Database\01_CreateDatabase.sql
+sqlcmd -S .\SQLEXPRESS -E -C -i Database\02_StoredProcedures.sql
+sqlcmd -S .\SQLEXPRESS -E -C -i Database\03_SeedData.sql
 ```
 
 | Script | Làm gì |
@@ -42,7 +48,7 @@ sqlcmd -S . -E -C -i Database\03_SeedData.sql
 
 Dùng SSMS cũng được: mở từng file → Execute (F5), theo đúng thứ tự trên.
 
-Kiểm tra: `sqlcmd -S . -E -C -Q "SELECT Username, Role FROM WebCongTyDB.dbo.tblUser"`
+Kiểm tra: `sqlcmd -S .\SQLEXPRESS -E -C -Q "SELECT Username, Role FROM WebCongTyDB.dbo.tblUser"`
 
 ## 4. Mở và chạy web
 
@@ -55,20 +61,16 @@ Kiểm tra: `sqlcmd -S . -E -C -Q "SELECT Username, Role FROM WebCongTyDB.dbo.tb
 | Tài khoản | Vai trò | Mật khẩu |
 |---|---|---|
 | `admin` | Admin | `Admin123` |
-| `nv01`, `nv02` | NhanVien | *chưa rõ* (xem dưới) |
-| `kh01`, `kh02` | KhachHang | *chưa rõ* (xem dưới) |
+| `nv01`, `nv02` | NhanVien | `NhanVien123` |
+| `kh01`, `kh02` | KhachHang | `KhachHang123` |
 
-Mật khẩu chỉ lưu dạng băm nên không đọc ngược được. Để thử các vai trò khác **trên máy học tập**,
-có thể cho mọi tài khoản mẫu dùng chung mật khẩu `Admin123` (chép salt + hash của admin):
+Mật khẩu phân biệt hoa/thường. CSDL chỉ lưu dạng băm (SHA256(salt + mật khẩu)); các mật khẩu trên đã được
+đối chiếu lại với hash trong `03_SeedData.sql`.
 
-```sql
-USE WebCongTyDB;
-UPDATE u SET u.PasswordHash = a.PasswordHash, u.PasswordSalt = a.PasswordSalt
-FROM tblUser u CROSS JOIN (SELECT PasswordHash, PasswordSalt FROM tblUser WHERE Username = N'admin') a
-WHERE u.Username IN (N'nv01', N'nv02', N'kh01', N'kh02');
-```
-
-Hoặc đăng ký tài khoản mới ở `Register.aspx` (mặc định là KhachHang), rồi dùng admin đổi vai trò ở *Quản lý người dùng*.
+- Đăng nhập **sai 5 lần trong 15 phút** → cặp (IP, tài khoản) bị khoá 15 phút (`DangNhapThrottle` trong `AuthGuard.cs`).
+  Bộ đếm nằm trong bộ nhớ: dừng/chạy lại web (IIS Express) là hết khoá.
+- Đổi mật khẩu: đăng nhập → menu *Đổi mật khẩu* (`Pages/DoiMatKhau.aspx`).
+- Tài khoản mới: đăng ký ở `Register.aspx` (mặc định là KhachHang), rồi dùng admin đổi vai trò ở *Quản lý người dùng*.
 
 ## 6. Lỗi thường gặp
 
@@ -78,6 +80,9 @@ Hoặc đăng ký tài khoản mới ở `Register.aspx` (mặc định là Khac
 | *Cannot open database "WebCongTyDB"* | Chưa chạy script ở bước 3 |
 | *Could not find stored procedure 'sp_…'* | Quên chạy `02_StoredProcedures.sql` |
 | Tiếng Việt trong CSDL thành ký tự lạ | File `.sql` bị lưu mất BOM → lưu lại dạng *UTF-8 with signature* |
-| VS báo *project file could not be loaded* | File `.csproj` hỏng encoding (đã từng bị lặp BOM, đã sửa) |
+| VS báo *project file could not be loaded* | File `.csproj` hỏng encoding — bị **lặp BOM** (`EF BB BF EF BB BF`). Với file XML (`.csproj`, `Web.config`) lỗi này làm hỏng hẳn; với `.cs` thì vẫn build được |
 | Trang mới thêm báo 404 / class không tồn tại | Chưa thêm file vào `WebCongTy.csproj` → xem `03_HUONG_DAN_SUA_DOI.md` |
 | Lỗi vàng có stack trace không hiện | `customErrors mode="RemoteOnly"`: chạy localhost vẫn thấy chi tiết; máy khác chỉ thấy `Error.aspx` |
+| Trang báo "Hệ thống đang bận…" / vào `Error.aspx`, không rõ vì sao | Xem log lỗi ở `App_Data/Logs/yyyy-MM-dd.log` (do `LogHelper` ghi; `Global.asax` bắt mọi lỗi chưa xử lý) |
+| *"Bạn đã nhập sai quá nhiều lần…"* khi đăng nhập | Bị khoá do sai mật khẩu nhiều lần → chờ 15 phút hoặc dừng/chạy lại web |
+| Sửa CSS/JS nhưng trình duyệt vẫn hiện cũ | Thường không xảy ra (`VersionHelper` gắn `?v=` theo thời điểm sửa file); nếu có → Ctrl+F5 |

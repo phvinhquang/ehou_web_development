@@ -11,7 +11,7 @@
         <asp:Literal ID="ltBreadcrumb" runat="server" />
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert alert-error">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert tp-alert-error">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -66,10 +66,10 @@
             </asp:Panel>
 
             <asp:Panel ID="pnlPager" runat="server" Visible="false" CssClass="pager">
-                <asp:LinkButton ID="lbPrev" runat="server" CssClass="btn btn-nho"
+                <asp:LinkButton ID="lbPrev" runat="server" CssClass="tp-btn tp-btn-small"
                                 Text="← Trang trước" OnClick="lbPrev_Click" />
                 <span><asp:Literal ID="ltTrang" runat="server" /></span>
-                <asp:LinkButton ID="lbNext" runat="server" CssClass="btn btn-nho"
+                <asp:LinkButton ID="lbNext" runat="server" CssClass="tp-btn tp-btn-small"
                                 Text="Trang sau →" OnClick="lbNext_Click" />
             </asp:Panel>
         </div>

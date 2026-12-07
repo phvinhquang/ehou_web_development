@@ -5,20 +5,20 @@
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
 
-    <div class="card">
+    <div class="tp-card">
         <div class="card-head">
             <h1>Đơn hàng của tôi</h1>
-            <a class="btn btn-nho" href="<%= ResolveUrl("~/Pages/TraCuuDon.aspx") %>">
+            <a class="tp-btn tp-btn-small" href="<%= ResolveUrl("~/Pages/TraCuuDon.aspx") %>">
                 Tra cứu bằng mã đơn</a>
         </div>
 
-        <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+        <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
             <asp:Literal ID="ltMessage" runat="server" />
         </asp:Panel>
 
         <asp:Panel ID="pnlTrong" runat="server" Visible="false" CssClass="trong">
             <p>Bạn chưa có đơn hàng nào.</p>
-            <a class="btn btn-primary" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">
+            <a class="tp-btn tp-btn-primary" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">
                 Xem sản phẩm</a>
         </asp:Panel>
 
@@ -40,7 +40,7 @@
                         <td class="so"><strong><%# HienThi.Tien(Eval("TongTien")) %></strong></td>
                         <td><%# HienThi.NhanTrangThaiDon(Eval("TrangThai")) %></td>
                         <td class="giua">
-                            <a class="btn btn-nho"
+                            <a class="tp-btn tp-btn-small"
                                href='<%# ResolveUrl("~/Pages/TraCuuDon.aspx?ma=") + Eval("MaDonHienThi") %>'>
                                 Xem</a>
                         </td>

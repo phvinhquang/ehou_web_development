@@ -10,11 +10,11 @@
         Nhân viên xử lý đơn hàng và trả lời liên hệ. Quản trị viên làm được
         thêm danh mục sản phẩm, nội dung giới thiệu, tin tức và báo cáo.</p>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="table-scroll">
             <asp:GridView ID="gvUser" runat="server" AutoGenerateColumns="false"
                           CssClass="grid" GridLines="None" UseAccessibleHeader="true"
@@ -46,17 +46,17 @@
                         <ItemStyle CssClass="giua" />
                         <ItemTemplate>
                             <asp:LinkButton ID="lbNhanVien" runat="server"
-                                CssClass="btn btn-nho" Text="→ Nhân viên"
+                                CssClass="tp-btn tp-btn-small" Text="→ Nhân viên"
                                 CommandName="LenNhanVien"
                                 CommandArgument='<%# Eval("UserID") %>'
                                 Visible='<%# LaKhachHang(Eval("Role")) %>' />
                             <asp:LinkButton ID="lbKhachHang" runat="server"
-                                CssClass="btn btn-nho" Text="→ Khách hàng"
+                                CssClass="tp-btn tp-btn-small" Text="→ Khách hàng"
                                 CommandName="XuongKhachHang"
                                 CommandArgument='<%# Eval("UserID") %>'
                                 Visible='<%# LaNhanVien(Eval("Role")) %>' />
                             <asp:LinkButton ID="lbKhoa" runat="server"
-                                CssClass="btn btn-nho btn-nguy"
+                                CssClass="tp-btn tp-btn-small tp-btn-danger"
                                 Text='<%# Convert.ToBoolean(Eval("IsActive")) ? "Khóa" : "Mở khóa" %>'
                                 CommandName="DoiTrangThai"
                                 CommandArgument='<%# Eval("UserID") %>' />

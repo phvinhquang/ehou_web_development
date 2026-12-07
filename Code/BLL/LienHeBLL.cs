@@ -96,7 +96,7 @@ namespace WebApp.BLL
             }
             catch (System.Data.SqlClient.SqlException ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 error = "Không gửi được liên hệ. Vui lòng thử lại.";
                 return 0;
             }
@@ -105,15 +105,21 @@ namespace WebApp.BLL
         /// <summary>
         /// Dia chi IP cua nguoi gui, dung de han che gui hang loat.
         ///
-        /// Doc HTTP_X_FORWARDED_FOR truoc: khi website chay sau mot may chu
-        /// trung gian thi REMOTE_ADDR chi cho ra dia chi cua may trung gian,
-        /// nen moi nguoi dung deu tinh la cung mot IP.
+        /// MAC DINH chi dung UserHostAddress. X-Forwarded-For do NGUOI GUI tu dat nen neu
+        /// tin no thi doi gia tri moi lan la vuot duoc han muc. Chi tin header nay khi
+        /// website chay sau mot may chu dai dien do chinh ban kiem soat va Web.config bao
+        /// ro bang appSettings "TinXForwardedFor" = true (neu khong, moi nguoi dung se bi
+        /// tinh chung mot IP cua may dai dien).
         /// </summary>
         private static string DiaChiIP()
         {
             HttpRequest req = HttpContext.Current.Request;
 
-            string ip = req.ServerVariables["HTTP_X_FORWARDED_FOR"];
+            bool tinProxy = string.Equals(
+                System.Web.Configuration.WebConfigurationManager.AppSettings["TinXForwardedFor"],
+                "true", StringComparison.OrdinalIgnoreCase);
+
+            string ip = tinProxy ? req.ServerVariables["HTTP_X_FORWARDED_FOR"] : null;
             if (!string.IsNullOrWhiteSpace(ip))
             {
                 /* Bien nay co the chua mot chuoi nhieu dia chi cach nhau bang

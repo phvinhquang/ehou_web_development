@@ -44,7 +44,7 @@ namespace WebApp
             catch (Exception ex)
             {
                 /* KHONG hien ex.Message ra nguoi dung - lo cau truc he thong */
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 ShowMessage("Hệ thống đang bận. Vui lòng thử lại sau.", false);
             }
         }
@@ -65,7 +65,7 @@ namespace WebApp
         private void ShowMessage(string message, bool success)
         {
             pnlMessage.Visible = true;
-            pnlMessage.CssClass = success ? "alert alert-ok" : "alert alert-error";
+            pnlMessage.CssClass = success ? "tp-alert tp-alert-ok" : "tp-alert tp-alert-error";
             ltMessage.Text = ValidationHelper.Clean(message);
         }
     }

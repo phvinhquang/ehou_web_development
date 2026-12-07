@@ -5,30 +5,35 @@
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert alert-error">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert tp-alert-error">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
     <%-- ---------------- Khoi dau trang ---------------- --%>
-    <section class="hero">
+    <section class="hero" aria-labelledby="hero-title">
         <div class="hero-main">
-            <span class="kicker">Từ năm 2008</span>
-            <h1>Thiết bị điện và hệ thống tự động hóa cho nhà máy</h1>
-            <p>Tân Phát sản xuất tủ điện, máy biến áp và tích hợp hệ thống điều
-               khiển. Một nhà cung cấp làm được cả phần thiết bị lẫn phần điều
-               khiển giúp nhà máy tiết kiệm chi phí phối hợp.</p>
-            <a class="btn btn-primary" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Xem sản phẩm</a>
-            <a class="btn btn-ghost" href="<%= ResolveUrl("~/Pages/TrangTinh.aspx?trang=gioi-thieu") %>">Giới thiệu công ty</a>
+            <span class="kicker">Sản xuất · Tích hợp · Dịch vụ kỹ thuật</span>
+            <h1 id="hero-title">Thiết bị điện công nghiệp và giải pháp tự động hóa</h1>
+            <p>Tủ điện, máy biến áp và hệ thống điều khiển cho nhà máy — từ thiết kế, chế tạo đến hỗ trợ kỹ thuật.</p>
+            <div class="hero-actions">
+                <a class="tp-btn tp-btn-primary" href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Khám phá sản phẩm</a>
+                <a class="tp-btn tp-btn-ghost" href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Yêu cầu tư vấn</a>
+            </div>
         </div>
-        <div class="hero-side">
-            <div class="hero-stat"><b>180+</b><span>nhân sự, trong đó 45 kỹ sư</span></div>
-            <div class="hero-stat"><b>12.000 m²</b><span>nhà máy tại Hưng Yên</span></div>
-            <div class="hero-stat"><b>600+</b><span>khách hàng doanh nghiệp</span></div>
+        <div class="hero-image">
+            <img src="<%= ResolveUrl("~/Static/images/tu-dien-phan-phoi.jpg") %>" alt="Tủ điện công nghiệp được lắp đặt trong nhà máy" fetchpriority="high" />
         </div>
     </section>
 
+    <section class="company-stats" aria-label="Thông tin doanh nghiệp">
+        <div><strong>Từ 2008</strong><span>Hoạt động trong lĩnh vực</span></div>
+        <div><strong>180+</strong><span>Nhân sự, gồm 45 kỹ sư</span></div>
+        <div><strong>12.000 m²</strong><span>Nhà máy tại Hưng Yên</span></div>
+        <div><strong>600+</strong><span>Khách hàng doanh nghiệp</span></div>
+    </section>
+
     <%-- ---------------- Linh vuc hoat dong ---------------- --%>
-    <div class="section-head">
+    <div class="section-head sh-nhan">
         <h2>Lĩnh vực hoạt động</h2>
     </div>
 
@@ -37,16 +42,19 @@
         <ItemTemplate>
             <a class="linhvuc-card"
                href='<%# ResolveUrl("~/Pages/ChiTietLinhVuc.aspx?lv=") + Eval("DuongDan") %>'>
-                <h3><%# Server.HtmlEncode(Eval("TenLinhVuc").ToString()) %></h3>
-                <p><%# Server.HtmlEncode(Eval("MoTaNgan").ToString()) %></p>
-                <span class="dem"><%# Eval("SoSanPham") %> sản phẩm / dịch vụ →</span>
+                <span class="linhvuc-image"><%# TheAnh(Eval("AnhDaiDien"), Eval("TenLinhVuc")) %></span>
+                <span class="linhvuc-content">
+                    <strong><%# Server.HtmlEncode(Eval("TenLinhVuc").ToString()) %></strong>
+                    <span><%# Server.HtmlEncode(Eval("MoTaNgan").ToString()) %></span>
+                    <span class="dem">Xem lĩnh vực <span aria-hidden="true">→</span></span>
+                </span>
             </a>
         </ItemTemplate>
         <FooterTemplate></div></FooterTemplate>
     </asp:Repeater>
 
     <%-- ---------------- San pham noi bat ---------------- --%>
-    <div class="section-head">
+    <div class="section-head sh-nut">
         <h2>Sản phẩm nổi bật</h2>
         <a href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Xem tất cả →</a>
     </div>
@@ -77,13 +85,13 @@
     </asp:Repeater>
 
     <%-- ---------------- Tin tuc ---------------- --%>
-    <div class="section-head">
+    <div class="section-head sh-dong">
         <h2>Tin tức</h2>
         <a href="<%= ResolveUrl("~/Pages/DanhSachTin.aspx") %>">Xem tất cả →</a>
     </div>
 
     <asp:Repeater ID="rptTin" runat="server">
-        <HeaderTemplate><div class="tin-grid"></HeaderTemplate>
+        <HeaderTemplate><div class="tin-grid tin-dong"></HeaderTemplate>
         <ItemTemplate>
             <article class="tin-card">
                 <a class="tin-anh" data-label='<%# Server.HtmlEncode(Eval("TenChuyenMuc").ToString()) %>'

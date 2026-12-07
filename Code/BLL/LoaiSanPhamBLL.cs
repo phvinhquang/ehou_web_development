@@ -132,7 +132,7 @@ namespace WebApp.BLL
                 /* Trigger trg_LoaiSanPham_BeforeDelete nem RAISERROR khi loai
                    con san pham hoac con loai con. Lay nguyen van cau do vi no
                    da duoc viet cho nguoi dung doc. */
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 error = ex.Message;
                 return false;
             }
@@ -181,7 +181,7 @@ namespace WebApp.BLL
 
         private static string LoiSql(System.Data.SqlClient.SqlException ex)
         {
-            System.Diagnostics.Debug.WriteLine(ex);
+            WebApp.Helpers.LogHelper.Loi(ex);
             if (ex.Number == 2601 || ex.Number == 2627)
                 return "Đường dẫn này đã được dùng cho loại khác.";
             return "Không lưu được loại sản phẩm. Vui lòng thử lại.";

@@ -11,12 +11,12 @@
         <asp:Literal ID="ltBreadcrumb" runat="server" />
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert alert-error">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert tp-alert-error">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
     <asp:Panel ID="pnlLinhVuc" runat="server">
-        <div class="card" style="max-width:860px;">
+        <div class="tp-card" style="max-width:860px;">
             <h1><asp:Literal ID="ltTen" runat="server" /></h1>
             <p class="tin-tomtat"><asp:Literal ID="ltMoTaNgan" runat="server" /></p>
 

@@ -45,7 +45,7 @@ namespace WebApp
                                  user.Role, chkGhiNho.Checked);
 
                 string returnUrl = Request.QueryString["ReturnUrl"];
-                if (!string.IsNullOrEmpty(returnUrl) && returnUrl.StartsWith("/"))
+                if (!string.IsNullOrEmpty(returnUrl) && returnUrl.StartsWith("/") && !returnUrl.StartsWith("//") && returnUrl.IndexOf('\\') < 0)
                 {
                     Response.Redirect(returnUrl);
                 }
@@ -62,7 +62,7 @@ namespace WebApp
             catch (Exception ex)
             {
                 // KHONG hien ex.Message ra nguoi dung - lo cau truc he thong
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 ShowError("Hệ thống đang bận. Vui lòng thử lại sau.");
             }
         }

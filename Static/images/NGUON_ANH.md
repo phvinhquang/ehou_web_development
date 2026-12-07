@@ -182,3 +182,129 @@ Nhóm chọn Commons chứ không lấy ảnh từ các trang thương mại vì
 | Trang gốc | https://commons.wikimedia.org/wiki/File:U_S_Army_Corps_of_Engineers_manages_growing_construction_mission_at_Campia_Turzii_Air_Base_in_Romania_(6724335).jpg |
 | Kích thước sau xử lý | 1200×675, 179.8 KB |
 
+## Bổ sung: ảnh cho hai sản phẩm trước đây chưa có ảnh
+
+> Ảnh lấy từ **Wikimedia Commons**, giấy phép cho phép dùng lại (CC BY, CC BY-SA, CC0 hoặc public domain). Với CC BY và CC BY-SA, bảng dưới ghi tác giả và nguồn để ghi công. Ảnh được cắt về đúng tỉ lệ và thu nhỏ, không sửa nội dung.
+
+### 16. `man-hinh-hmi.jpg`
+
+| | |
+|---|---|
+| Nội dung | Màn hình cảm ứng công nghiệp đang được người vận hành thao tác |
+| Tệp gốc | File:Worker interacts with machine control panel in a manufacturing facility.jpg |
+| Tác giả | Shixart1985 |
+| Giấy phép | CC BY 2.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Worker_interacts_with_machine_control_panel_in_a_manufacturing_facility.jpg |
+| Kích thước sau xử lý | 1200×675, 81.6 KB |
+
+### 17. `ro-le-nhiet.jpg`
+
+| | |
+|---|---|
+| Nội dung | Rơ le nhiệt bảo vệ quá tải |
+| Tệp gốc | File:GE MTO3N.JPG |
+| Tác giả | Dmitry G |
+| Giấy phép | CC BY-SA 3.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:GE_MTO3N.JPG |
+| Kích thước sau xử lý | 1200×675, 68.3 KB |
+
+## Bổ sung: 9 sản phẩm mới
+
+### 18. `cong-tac-to-25a.jpg`
+
+| | |
+|---|---|
+| Nội dung | Công tắc tơ |
+| Tệp gốc | File:Contactor DIN IEK.jpg |
+| Tác giả | Kae |
+| Giấy phép | CC BY-SA 3.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Contactor_DIN_IEK.jpg |
+| Kích thước sau xử lý | 1200×675, 94.6 KB |
+
+### 19. `mcb-2p-16a.jpg`
+
+| | |
+|---|---|
+| Nội dung | Aptomat MCB |
+| Tệp gốc | File:Circuit breaker 2 pole on DIN rail.JPG |
+| Tác giả | Kae |
+| Giấy phép | CC BY-SA 3.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Circuit_breaker_2_pole_on_DIN_rail.JPG |
+| Kích thước sau xử lý | 1200×675, 68.4 KB |
+
+### 20. `nut-dung-khan-cap.jpg`
+
+| | |
+|---|---|
+| Nội dung | Nút dừng khẩn cấp |
+| Tệp gốc | File:Not-Aus Betätiger.jpg |
+| Tác giả | User:Stahlkocher |
+| Giấy phép | CC BY-SA 3.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Not-Aus_Bet%C3%A4tiger.jpg |
+| Kích thước sau xử lý | 1200×675, 99.0 KB |
+
+### 21. `cam-bien-tiem-can-m18.jpg`
+
+| | |
+|---|---|
+| Nội dung | Cảm biến tiệm cận M18 |
+| Tệp gốc | File:Inductive proximity sensor.jpg |
+| Tác giả | Ekbsensor |
+| Giấy phép | CC BY-SA 4.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Inductive_proximity_sensor.jpg |
+| Kích thước sau xử lý | 1200×675, 123.0 KB |
+
+### 22. `cam-bien-tiem-can-m30.jpg`
+
+| | |
+|---|---|
+| Nội dung | Cảm biến tiệm cận M30 |
+| Tệp gốc | File:Pepperl+Fuchs inductive proximity switch 3RG4113-3AG33-PF.jpg |
+| Tác giả | Lucasbosch |
+| Giấy phép | CC BY-SA 3.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Pepperl%2BFuchs_inductive_proximity_switch_3RG4113-3AG33-PF.jpg |
+| Kích thước sau xử lý | 1200×675, 116.5 KB |
+
+### 23. `cam-bien-quang.jpg`
+
+| | |
+|---|---|
+| Nội dung | Cảm biến quang |
+| Tệp gốc | File:Photoelectric sensor.jpg |
+| Tác giả | Honmingjun |
+| Giấy phép | CC BY-SA 3.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Photoelectric_sensor.jpg |
+| Kích thước sau xử lý | 1200×675, 97.1 KB |
+
+### 24. `dong-ho-van-nang.jpg`
+
+| | |
+|---|---|
+| Nội dung | Đồng hồ vạn năng |
+| Tệp gốc | File:2017 Cyfrowy miernik uniwersalny.jpg |
+| Tác giả | Jacek Halicki |
+| Giấy phép | CC BY-SA 4.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:2017_Cyfrowy_miernik_uniwersalny.jpg |
+| Kích thước sau xử lý | 1200×675, 115.1 KB |
+
+### 25. `may-bien-ap-tren-cot.jpg`
+
+| | |
+|---|---|
+| Nội dung | Máy biến áp treo cột |
+| Tệp gốc | File:Distribution Transformer 1.jpg |
+| Tác giả | Yoshieslunchbox |
+| Giấy phép | CC BY-SA 4.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:Distribution_Transformer_1.jpg |
+| Kích thước sau xử lý | 1200×675, 79.6 KB |
+
+### 26. `bang-dieu-khien-chuyen-mach.jpg`
+
+| | |
+|---|---|
+| Nội dung | Bảng công tắc chuyển mạch |
+| Tệp gốc | File:Dülmen, Kirchspiel, ehem. Munitionslager Visbeck, Bunker -- 2020 -- 8865-72.jpg |
+| Tác giả | Dietmar Rabich |
+| Giấy phép | CC BY-SA 4.0 |
+| Trang gốc | https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Kirchspiel,_ehem._Munitionslager_Visbeck,_Bunker_--_2020_--_8865-72.jpg |
+| Kích thước sau xử lý | 1200×675, 175.0 KB |

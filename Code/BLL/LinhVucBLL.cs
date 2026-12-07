@@ -145,7 +145,7 @@ namespace WebApp.BLL
 
         private static string LoiSql(System.Data.SqlClient.SqlException ex)
         {
-            System.Diagnostics.Debug.WriteLine(ex);
+            WebApp.Helpers.LogHelper.Loi(ex);
             if (ex.Number == 2601 || ex.Number == 2627)
                 return "Đường dẫn này đã được dùng cho lĩnh vực khác.";
             return "Không lưu được lĩnh vực. Vui lòng thử lại.";

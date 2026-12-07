@@ -109,7 +109,7 @@ namespace WebApp.BLL
             }
             catch (System.Data.SqlClient.SqlException ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
 
                 /* Rang buoc CK_tblSanPham_TonKho chan ton kho am. Neu tin
                    hieu nay den duoc day nghia la co mot duong ghi khac khong
@@ -199,7 +199,7 @@ namespace WebApp.BLL
             }
             catch (System.Data.SqlClient.SqlException ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 error = "Không cập nhật được trạng thái đơn hàng.";
                 return false;
             }

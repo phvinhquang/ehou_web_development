@@ -11,7 +11,7 @@
         <asp:Literal ID="ltBreadcrumb" runat="server" />
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -49,13 +49,13 @@
                 <div class="form-group">
                     <asp:Label runat="server" AssociatedControlID="txtTuKhoa"
                                CssClass="lbl" Text="Từ khóa" />
-                    <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="form-control"
+                    <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="tp-input"
                                  MaxLength="200" />
                 </div>
                 <div class="form-group">
                     <asp:Label runat="server" AssociatedControlID="ddlNhom"
                                CssClass="lbl" Text="Nhóm" />
-                    <asp:DropDownList ID="ddlNhom" runat="server" CssClass="form-control">
+                    <asp:DropDownList ID="ddlNhom" runat="server" CssClass="tp-input">
                         <asp:ListItem Value="" Text="Hàng hóa và dịch vụ" />
                         <asp:ListItem Value="0" Text="Chỉ hàng hóa" />
                         <asp:ListItem Value="1" Text="Chỉ dịch vụ" />
@@ -64,7 +64,7 @@
                 <div class="form-group">
                     <asp:Label runat="server" AssociatedControlID="ddlSap"
                                CssClass="lbl" Text="Sắp xếp" />
-                    <asp:DropDownList ID="ddlSap" runat="server" CssClass="form-control">
+                    <asp:DropDownList ID="ddlSap" runat="server" CssClass="tp-input">
                         <asp:ListItem Value="Moi" Text="Mới nhất" />
                         <asp:ListItem Value="GiaTang" Text="Giá tăng dần" />
                         <asp:ListItem Value="GiaGiam" Text="Giá giảm dần" />
@@ -73,7 +73,7 @@
                     </asp:DropDownList>
                 </div>
                 <div class="form-group">
-                    <asp:Button ID="btnLoc" runat="server" CssClass="btn btn-thep"
+                    <asp:Button ID="btnLoc" runat="server" CssClass="tp-btn tp-btn-steel"
                                 Text="Áp dụng" OnClick="btnLoc_Click" />
                 </div>
             </div>
@@ -108,10 +108,10 @@
             </asp:Panel>
 
             <asp:Panel ID="pnlPager" runat="server" Visible="false" CssClass="pager">
-                <asp:LinkButton ID="lbPrev" runat="server" CssClass="btn btn-nho"
+                <asp:LinkButton ID="lbPrev" runat="server" CssClass="tp-btn tp-btn-small"
                                 Text="← Trang trước" OnClick="lbPrev_Click" />
                 <span><asp:Literal ID="ltTrang" runat="server" /></span>
-                <asp:LinkButton ID="lbNext" runat="server" CssClass="btn btn-nho"
+                <asp:LinkButton ID="lbNext" runat="server" CssClass="tp-btn tp-btn-small"
                                 Text="Trang sau →" OnClick="lbNext_Click" />
             </asp:Panel>
         </div>

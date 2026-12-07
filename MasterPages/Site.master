@@ -10,7 +10,8 @@
     <%-- CSS TU HOST trong Static/css. KHONG nhung tu Internet: mat mang luc
          bao ve la trang mat sach dinh dang, ma loi do khong lien quan gi toi
          chat luong bai lam. --%>
-    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/vendor/bootstrap.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/css/site.css") %>" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body>
@@ -29,6 +30,7 @@
                     <asp:HyperLink ID="lnkQuanTri" runat="server" Visible="false"
                                    NavigateUrl="~/Admin/QLDonHang.aspx">Khu quản trị</asp:HyperLink>
                     <a href="<%= ResolveUrl("~/Pages/DonCuaToi.aspx") %>">Đơn của tôi</a>
+                    <a href="<%= ResolveUrl("~/Pages/DoiMatKhau.aspx") %>">Đổi mật khẩu</a>
                     <a href="<%= ResolveUrl("~/Logout.aspx") %>">Đăng xuất</a>
                 </asp:PlaceHolder>
             </span>
@@ -38,7 +40,7 @@
     <header class="site-head">
         <div class="wrap head-in">
             <a class="brand" href="<%= ResolveUrl("~/Default.aspx") %>">
-                <span class="brand-mark">TP</span>
+                <span class="brand-mark"><img src="<%= ResolveUrl("~/Static/images/logo.png") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/images/logo.png") %>" alt="" width="44" height="44" /></span>
                 <span class="brand-text">
                     <strong>Tân Phát</strong>
                     <small>Thiết bị công nghiệp &middot; Tự động hóa</small>
@@ -46,44 +48,43 @@
             </a>
 
             <div class="head-tool">
+                <button type="button" class="search-toggle" aria-label="Mở ô tìm kiếm" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><line x1="15.5" y1="15.5" x2="21" y2="21" /></svg></button>
                 <div class="searchbox">
                     <asp:TextBox ID="txtTimKiem" runat="server" CssClass="search-input"
                                  placeholder="Tìm sản phẩm, mã SKU..." />
-                    <asp:Button ID="btnTimKiem" runat="server" CssClass="btn btn-primary"
+                    <asp:Button ID="btnTimKiem" runat="server" CssClass="tp-btn tp-btn-primary"
                                 Text="Tìm" OnClick="btnTimKiem_Click" />
                 </div>
+                <a class="account-link" href="<%= ResolveUrl("~/Login.aspx") %>">Tài khoản</a>
                 <a class="cart-link" href="<%= ResolveUrl("~/Pages/GioHang.aspx") %>">
-                    Giỏ hàng
-                    <span class="cart-count"><asp:Literal ID="ltSoGio" runat="server" /></span>
+                    <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> Giỏ hàng
+                    <span class="cart-count" role="status" aria-live="polite"><asp:Literal ID="ltSoGio" runat="server" /></span>
                 </a>
             </div>
         </div>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+            <div class="wrap nav-inner">
+                <a href="<%= ResolveUrl("~/Default.aspx") %>">Trang chủ</a>
+                <a href="<%= ResolveUrl("~/Pages/TrangTinh.aspx?trang=gioi-thieu") %>">Giới thiệu</a>
+                <a href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Sản phẩm</a>
+                <details class="nav-solutions">
+                    <summary>Giải pháp</summary>
+                    <div class="nav-dropdown">
+                        <asp:Repeater ID="rptLinhVuc" runat="server">
+                            <ItemTemplate>
+                                <a href='<%# ResolveUrl("~/Pages/ChiTietLinhVuc.aspx?lv=") + Eval("DuongDan") %>'>
+                                    <%# Server.HtmlEncode(Eval("TenLinhVuc").ToString()) %></a>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </div>
+                </details>
+                <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Dịch vụ kỹ thuật</a>
+                <a href="<%= ResolveUrl("~/Pages/DanhSachTin.aspx") %>">Tin tức</a>
+                <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Liên hệ</a>
+                <a class="nav-quote" href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Yêu cầu báo giá</a>
+            </div>
+        </nav>
     </header>
-
-    <%-- Hai hang tach bach: hang tren la cac muc cua trang, hang duoi la cac
-         linh vuc hoat dong cua cong ty. Xep chung mot hang thi chin muc khong
-         du cho tren man hinh 1440 va hai muc cuoi bi cat mat. --%>
-    <nav class="main-nav" aria-label="Điều hướng chính">
-        <div class="wrap">
-            <a href="<%= ResolveUrl("~/Default.aspx") %>">Trang chủ</a>
-            <a href="<%= ResolveUrl("~/Pages/TrangTinh.aspx?trang=gioi-thieu") %>">Giới thiệu</a>
-            <a href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Sản phẩm</a>
-            <a href="<%= ResolveUrl("~/Pages/DanhSachTin.aspx") %>">Tin tức</a>
-            <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Liên hệ</a>
-        </div>
-    </nav>
-
-    <nav class="linhvuc-nav" aria-label="Lĩnh vực hoạt động">
-        <div class="wrap">
-            <span class="nhan-hang">Lĩnh vực</span>
-            <asp:Repeater ID="rptLinhVuc" runat="server">
-                <ItemTemplate>
-                    <a href='<%# ResolveUrl("~/Pages/ChiTietLinhVuc.aspx?lv=") + Eval("DuongDan") %>'>
-                        <%# Server.HtmlEncode(Eval("TenLinhVuc").ToString()) %></a>
-                </ItemTemplate>
-            </asp:Repeater>
-        </div>
-    </nav>
 
     <main class="wrap site-main">
         <asp:ContentPlaceHolder ID="MainContent" runat="server" />
@@ -92,11 +93,10 @@
     <footer class="site-foot">
         <div class="wrap foot-grid">
             <div>
-                <span class="brand-mark">TP</span>
+                <span class="brand-mark"><img src="<%= ResolveUrl("~/Static/images/logo.png") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/images/logo.png") %>" alt="" width="44" height="44" /></span>
                 <p><strong>Công ty Cổ phần Thiết bị Công nghiệp Tân Phát</strong></p>
                 <p>Nhà máy: KCN Yên Mỹ, Hưng Yên<br />
                    Văn phòng: Tầng 4, số 12 Lê Thánh Tông, Hà Nội</p>
-                <p>Hotline 1900 6868 &middot; info@tanphat.example</p>
             </div>
             <div>
                 <h4>Về công ty</h4>
@@ -108,22 +108,75 @@
                 </asp:Repeater>
             </div>
             <div>
-                <h4>Khách hàng</h4>
+                <h4>Liên kết hữu ích</h4>
+                <a href="<%= ResolveUrl("~/Pages/DanhSachSanPham.aspx") %>">Sản phẩm</a>
+                <a href="<%= ResolveUrl("~/Pages/DanhSachTin.aspx") %>">Tin tức</a>
                 <a href="<%= ResolveUrl("~/Pages/TraCuuDon.aspx") %>">Tra cứu đơn hàng</a>
                 <a href="<%= ResolveUrl("~/Pages/DonCuaToi.aspx") %>">Đơn của tôi</a>
                 <a href="<%= ResolveUrl("~/Pages/LienHe.aspx") %>">Gửi liên hệ</a>
             </div>
-            <div>
-                <h4>Về bài tập</h4>
-                <p>Đề 10 – Website thông tin điện tử cho công ty<br />
-                   Bài tập lớn môn IT15<br />
-                   Nhóm 10 – Lớp IT15.056</p>
-                <p>&copy; 2026</p>
+            <div class="foot-lienhe">
+                <h4>Liên hệ</h4>
+                <p>Hotline <a href="tel:19006868">1900 6868</a></p>
+                <p>Giờ làm việc: Thứ Hai – Thứ Sáu, 8h00 – 17h30</p>
+                <p>&copy; 2026 Tân Phát</p>
             </div>
         </div>
     </footer>
 
     <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+
+    <script src="<%= ResolveUrl("~/Static/js/vendor/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Static/js/site.js") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/js/site.js") %>"></script>
+
+    <script>
+    /* Menu hamburger tren man hinh nho. Tim cac thanh dieu huong chinh, chen mot
+       nut "Menu" truoc thanh dau tien va bat/tat lop nav-open cho tat ca. Lop
+       js-nav chi duoc dat sau khi nut da chen, de khong JS thi menu van hien. */
+    (function () {
+        var navs = document.querySelectorAll(
+            'nav.main-nav, nav.menu, nav.category-nav, nav.linhvuc-nav, nav.khuvuc-nav, nav.cumrap-nav');
+        if (!navs.length || !document.addEventListener) return;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Mở menu điều hướng');
+        btn.innerHTML = '&#9776; Menu';
+        navs[0].parentNode.insertBefore(btn, navs[0]);
+
+        for (var i = 0; i < navs.length; i++) navs[i].className += ' nav-nhom';
+        document.documentElement.className += ' js-nav';
+
+        btn.addEventListener('click', function () {
+            var mo = btn.getAttribute('aria-expanded') !== 'true';
+            btn.setAttribute('aria-expanded', mo ? 'true' : 'false');
+            btn.setAttribute('aria-label', mo ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+            for (var j = 0; j < navs.length; j++) {
+                if (mo) navs[j].className += ' nav-open';
+                else navs[j].className = navs[j].className.replace(/\s*nav-open\b/g, '');
+            }
+        });
+    })();
+    </script>
+
+    <script>
+    /* Nut kinh lup tren man hinh nho: bat/tat lop search-open de o tim kiem truot xuong. */
+    (function () {
+        var btn = document.querySelector('.search-toggle');
+        var f = document.getElementById('form1');
+        if (!btn || !f || !document.addEventListener) return;
+        btn.addEventListener('click', function () {
+            var mo = !/\bsearch-open\b/.test(f.className);
+            if (mo) f.className += ' search-open';
+            else f.className = f.className.replace(/\s*search-open\b/g, '');
+            btn.setAttribute('aria-expanded', mo ? 'true' : 'false');
+            btn.setAttribute('aria-label', mo ? 'Đóng ô tìm kiếm' : 'Mở ô tìm kiếm');
+            if (mo) { var i = f.querySelector('.search-input'); if (i) i.focus(); }
+        });
+    })();
+    </script>
 </form>
 </body>
 </html>

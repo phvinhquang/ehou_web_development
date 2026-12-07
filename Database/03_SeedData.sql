@@ -244,7 +244,52 @@ VALUES
   N'ro-le-nhiet-40-63a', N'TP-THR-063',
   N'Rơ le nhiệt bảo vệ quá tải, dải đặt 40–63 A.',
   N'<p>Dùng kèm khởi động từ cùng dải dòng.</p>',
-  680000, NULL, 40, 0, 0, 1);
+  680000, NULL, 40, 0, 0, 1),
+ (@L_KC, @LV1, N'Công tắc tơ 25A cuộn hút 220V',
+  N'cong-tac-to-25a-cuon-hut-220v', N'TP-CTT-025',
+  N'Công tắc tơ ba cực 25 A, cuộn hút 220 VAC, gắn thanh DIN.',
+  N'<p>Dùng đóng cắt động cơ ba pha công suất nhỏ và tải điện trở.</p>',
+  420000, NULL, 120, 0, 0, 2),
+ (@L_KC, @LV1, N'Aptomat MCB 2P 16A',
+  N'aptomat-mcb-2p-16a', N'TP-MCB-216',
+  N'Aptomat hai cực 16 A, dòng cắt 6 kA, đặc tính C.',
+  N'<p>Bảo vệ quá tải và ngắn mạch cho mạch chiếu sáng và ổ cắm.</p>',
+  165000, 149000, 300, 0, 0, 2),
+ (@L_KC, @LV1, N'Nút nhấn dừng khẩn cấp Ø40',
+  N'nut-nhan-dung-khan-cap-d40', N'TP-EST-040',
+  N'Nút dừng khẩn cấp đầu nấm đỏ, tự giữ, một tiếp điểm thường đóng.',
+  N'<p>Lắp trên tủ điều khiển máy để cắt nguồn ngay khi có sự cố.</p>',
+  95000, NULL, 200, 0, 0, 2),
+ (@L_CB, @LV2, N'Cảm biến tiệm cận điện cảm M18',
+  N'cam-bien-tiem-can-dien-cam-m18', N'TP-SEN-M18',
+  N'Cảm biến tiệm cận M18, khoảng cách phát hiện 8 mm, ngõ ra PNP.',
+  N'<p>Phát hiện vật kim loại trên băng tải mà không cần tiếp xúc.</p>',
+  390000, NULL, 85, 0, 0, 2),
+ (@L_CB, @LV2, N'Cảm biến tiệm cận điện dung M30',
+  N'cam-bien-tiem-can-dien-dung-m30', N'TP-SEN-M30',
+  N'Cảm biến điện dung M30, phát hiện cả vật liệu phi kim, ngõ ra NPN.',
+  N'<p>Dùng phát hiện mức bột, hạt hoặc chất lỏng trong thùng chứa.</p>',
+  640000, NULL, 40, 0, 0, 2),
+ (@L_CB, @LV2, N'Cảm biến quang thu phát chung',
+  N'cam-bien-quang-thu-phat-chung', N'TP-SEN-OPT',
+  N'Cảm biến quang phản xạ khuếch tán, khoảng cách 300 mm, có giá đỡ.',
+  N'<p>Đếm sản phẩm và phát hiện vật thể trên dây chuyền đóng gói.</p>',
+  520000, 490000, 60, 0, 0, 2),
+ (@L_KC, @LV3, N'Đồng hồ vạn năng số cầm tay',
+  N'dong-ho-van-nang-so-cam-tay', N'TP-DMM-001',
+  N'Đo điện áp, dòng điện, điện trở, thông mạch; màn hình LCD.',
+  N'<p>Dụng cụ cơ bản cho kỹ thuật viên bảo trì và sửa chữa điện.</p>',
+  280000, NULL, 75, 0, 0, 2),
+ (@L_BA, @LV1, N'Máy biến áp một pha treo cột 25 kVA',
+  N'may-bien-ap-mot-pha-treo-cot-25kva', N'TP-TRF-025P',
+  N'Máy biến áp phân phối một pha ngâm dầu, 22/0,23 kV, công suất 25 kVA.',
+  N'<p>Cấp điện cho cụm dân cư nhỏ và trạm bơm.</p>',
+  32000000, NULL, 6, 0, 0, 2),
+ (@L_TU, @LV2, N'Bảng điều khiển công tắc chuyển mạch',
+  N'bang-dieu-khien-cong-tac-chuyen-mach', N'TP-CTL-004',
+  N'Bảng điều khiển bốn công tắc xoay chọn chế độ tay hoặc tự động.',
+  N'<p>Lắp ở mặt tủ để chọn chế độ vận hành bơm và quạt.</p>',
+  2400000, NULL, 12, 0, 0, 2);
 GO
 
 
@@ -461,9 +506,7 @@ GO
    dung vi tri o tung dong VALUES, lech mot dong la sai anh ca ban ghi
    ma khong bao loi gi.
 
-   HAI san pham CO Y khong co anh (TP-HMI-100 va TP-THR-063): the san
-   pham khi do hien khoi mau kem ten loai do CSS ve san, va bo kiem thu
-   co phep thu cho truong hop nay.
+   Moi san pham deu co anh (TP-HMI-100, TP-THR-063 va 9 san pham bo sung sau cung deu co).
 
    Nguon va giay phep tung anh ghi day du trong
    Static/images/NGUON_ANH.md.
@@ -485,7 +528,18 @@ INSERT INTO @AnhSanPham (Khoa, Tep) VALUES
  (N'TP-SEN-P010', N'cam-bien-ap-suat.jpg'),
  (N'TP-SEN-T100', N'cam-bien-ap-suat.jpg'),
  (N'TP-SRV-MA01', N'dich-vu-bao-tri.jpg'),
- (N'TP-SRV-TR01', N'dao-tao-ky-thuat.jpg');
+ (N'TP-SRV-TR01', N'dao-tao-ky-thuat.jpg'),
+ (N'TP-HMI-100', N'man-hinh-hmi.jpg'),
+ (N'TP-THR-063', N'ro-le-nhiet.jpg'),
+ (N'TP-CTT-025', N'cong-tac-to-25a.jpg'),
+ (N'TP-MCB-216', N'mcb-2p-16a.jpg'),
+ (N'TP-EST-040', N'nut-dung-khan-cap.jpg'),
+ (N'TP-SEN-M18', N'cam-bien-tiem-can-m18.jpg'),
+ (N'TP-SEN-M30', N'cam-bien-tiem-can-m30.jpg'),
+ (N'TP-SEN-OPT', N'cam-bien-quang.jpg'),
+ (N'TP-DMM-001', N'dong-ho-van-nang.jpg'),
+ (N'TP-TRF-025P', N'may-bien-ap-tren-cot.jpg'),
+ (N'TP-CTL-004', N'bang-dieu-khien-chuyen-mach.jpg');
 
 UPDATE t
 SET    t.AnhDaiDien = N'Static/images/' + a.Tep

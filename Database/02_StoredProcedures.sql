@@ -894,6 +894,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE tblSanPham SET LuotXem = LuotXem + 1 WHERE MaSanPham = @MaSanPham;
+    SELECT @@ROWCOUNT;
 END
 GO
 
@@ -1152,9 +1153,26 @@ BEGIN
 
     BEGIN TRAN;
 
+        /* DOC LAI trang thai TRONG transaction, co khoa dong don.
+           @Cu o tren duoc doc truoc BEGIN TRAN nen chi la ban doc "lac quan":
+           hai nguoi cung bam Huy se cung thay @Cu = 1, cung qua kiem tra,
+           roi cung cong kho - hang tu dung xuat hien them. UPDLOCK + HOLDLOCK
+           buoc nguoi den sau phai cho nguoi den truoc xong, roi doc lai thay
+           trang thai da doi va bi tu choi o day. */
+        DECLARE @CuTrongTran TINYINT =
+            (SELECT TrangThai FROM tblDonHang WITH (UPDLOCK, HOLDLOCK)
+              WHERE MaDonHang = @MaDonHang);
+
+        IF @CuTrongTran IS NULL OR @CuTrongTran <> @Cu
+        BEGIN
+            ROLLBACK;
+            SET @ThongBao = N'Đơn hàng vừa được người khác cập nhật. Vui lòng tải lại trang.';
+            SELECT 0; RETURN;
+        END
+
         /* Tra lai ton kho khi huy don. Lam TRUOC khi doi trang thai, va chi
-           lam mot lan: dieu kien @Cu <> 5 o tren da bao dam don chua bi huy
-           truoc do, nen khong the tra kho hai lan cho cung mot don. */
+           lam mot lan: trang thai da duoc kiem lai trong transaction o tren
+           (co khoa), nen khong the tra kho hai lan cho cung mot don. */
         IF @TrangThaiMoi = 5
         BEGIN
             UPDATE s
@@ -1496,6 +1514,7 @@ AS
 BEGIN
     SET NOCOUNT ON;
     UPDATE tblTin SET LuotXem = LuotXem + 1 WHERE MaTin = @MaTin;
+    SELECT @@ROWCOUNT;
 END
 GO
 
@@ -1710,6 +1729,26 @@ BEGIN
 END
 GO
 
+
+/* ------------------------------------------------------------
+   sp_User_DoiMatKhau - ghi hash + salt moi cho mot tai khoan.
+   Trang DoiMatKhau.aspx goi qua UserBLL.DoiMatKhau, noi da kiem mat khau
+   hien tai va do manh mat khau moi truoc khi sinh salt moi roi bam lai.
+   Tra ve so dong da cap nhat (0 = khong co tai khoan).
+   ------------------------------------------------------------ */
+CREATE PROCEDURE sp_User_DoiMatKhau
+    @UserID       INT,
+    @PasswordHash NVARCHAR(64),
+    @PasswordSalt NVARCHAR(32)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    UPDATE tblUser
+    SET    PasswordHash = @PasswordHash, PasswordSalt = @PasswordSalt
+    WHERE  UserID = @UserID;
+    SELECT @@ROWCOUNT;
+END
+GO
 
 PRINT N'02_StoredProcedures.sql - HOAN TAT';
 GO

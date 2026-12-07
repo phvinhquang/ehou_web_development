@@ -45,6 +45,10 @@ namespace WebApp.MasterPages
 
             ltNguoiDung.Text = Server.HtmlEncode(ten)
                                + " (" + Server.HtmlEncode(vai) + ")";
+
+            ltChuCaiDau.Text = string.IsNullOrWhiteSpace(ten)
+                               ? "?"
+                               : Server.HtmlEncode(ten.Trim().Substring(0, 1).ToUpper());
         }
 
         /// <summary>

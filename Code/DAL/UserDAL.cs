@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using WebApp.Helpers;
@@ -58,13 +58,15 @@ namespace WebApp.DAL
         /// </summary>
         public static int Update(UserModel m)
         {
-            return DBConnection.ExecuteNonQuery(
+            object n = DBConnection.ExecuteScalar(
                 "sp_User_Update", CommandType.StoredProcedure,
                 DBConnection.Param("@UserID", m.UserID),
                 DBConnection.Param("@FullName", m.FullName),
                 DBConnection.Param("@Email", m.Email),
                 DBConnection.Param("@DienThoai", m.DienThoai),
                 DBConnection.Param("@DiaChi", m.DiaChi));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
 
         public static bool ExistsUsername(string username)
@@ -78,18 +80,22 @@ namespace WebApp.DAL
 
         public static int SetRole(int userId, string role)
         {
-            return DBConnection.ExecuteNonQuery(
+            object n = DBConnection.ExecuteScalar(
                 "sp_User_SetRole", CommandType.StoredProcedure,
                 DBConnection.Param("@UserID", userId),
                 DBConnection.Param("@Role", role));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
 
         public static int SetActive(int userId, bool isActive)
         {
-            return DBConnection.ExecuteNonQuery(
+            object n = DBConnection.ExecuteScalar(
                 "sp_User_SetActive", CommandType.StoredProcedure,
                 DBConnection.Param("@UserID", userId),
                 DBConnection.Param("@IsActive", isActive));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
 
         private static UserModel Map(DataRow r)
@@ -118,6 +124,18 @@ namespace WebApp.DAL
         {
             if (!r.Table.Columns.Contains(cot)) return string.Empty;
             return r[cot] == DBNull.Value ? string.Empty : r[cot].ToString();
+        }
+
+        /// <summary>Ghi hash + salt moi. Tra ve so dong cap nhat.</summary>
+        public static int DoiMatKhau(int userId, string passwordHash, string passwordSalt)
+        {
+            object n = DBConnection.ExecuteScalar(
+                "sp_User_DoiMatKhau", CommandType.StoredProcedure,
+                DBConnection.Param("@UserID", userId),
+                DBConnection.Param("@PasswordHash", passwordHash),
+                DBConnection.Param("@PasswordSalt", passwordSalt));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
     }
 }

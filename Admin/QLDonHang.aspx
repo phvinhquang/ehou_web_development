@@ -7,7 +7,7 @@
 
     <h1>Đơn hàng</h1>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -27,7 +27,7 @@
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="ddlTrangThai"
                        CssClass="lbl" Text="Trạng thái" />
-            <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="form-control"
+            <asp:DropDownList ID="ddlTrangThai" runat="server" CssClass="tp-input"
                               AutoPostBack="true"
                               OnSelectedIndexChanged="ddlLoc_SelectedIndexChanged">
                 <asp:ListItem Value="" Text="Tất cả" />
@@ -41,28 +41,28 @@
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="txtTuKhoa"
                        CssClass="lbl" Text="Mã đơn / tên / điện thoại" />
-            <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="form-control"
+            <asp:TextBox ID="txtTuKhoa" runat="server" CssClass="tp-input"
                          MaxLength="100" />
         </div>
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="txtTuNgay"
                        CssClass="lbl" Text="Từ ngày" />
-            <asp:TextBox ID="txtTuNgay" runat="server" CssClass="form-control"
+            <asp:TextBox ID="txtTuNgay" runat="server" CssClass="tp-input"
                          TextMode="Date" />
         </div>
         <div class="form-group">
             <asp:Label runat="server" AssociatedControlID="txtDenNgay"
                        CssClass="lbl" Text="Đến ngày" />
-            <asp:TextBox ID="txtDenNgay" runat="server" CssClass="form-control"
+            <asp:TextBox ID="txtDenNgay" runat="server" CssClass="tp-input"
                          TextMode="Date" />
         </div>
         <div class="form-group">
-            <asp:Button ID="btnLoc" runat="server" CssClass="btn btn-thep"
+            <asp:Button ID="btnLoc" runat="server" CssClass="tp-btn tp-btn-steel"
                         Text="Áp dụng" OnClick="btnLoc_Click" />
         </div>
     </div>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="table-scroll">
             <asp:GridView ID="gvDon" runat="server" AutoGenerateColumns="false"
                           CssClass="grid" GridLines="None" UseAccessibleHeader="true"
@@ -92,7 +92,7 @@
                     <asp:TemplateField HeaderText="">
                         <ItemStyle CssClass="giua" />
                         <ItemTemplate>
-                            <asp:LinkButton ID="lbXem" runat="server" CssClass="btn btn-nho"
+                            <asp:LinkButton ID="lbXem" runat="server" CssClass="tp-btn tp-btn-small"
                                             Text="Xem" CommandName="Xem"
                                             CommandArgument='<%# Eval("MaDonHang") %>' />
                         </ItemTemplate>
@@ -106,10 +106,10 @@
         </asp:Panel>
 
         <asp:Panel ID="pnlPager" runat="server" Visible="false" CssClass="pager">
-            <asp:LinkButton ID="lbPrev" runat="server" CssClass="btn btn-nho"
+            <asp:LinkButton ID="lbPrev" runat="server" CssClass="tp-btn tp-btn-small"
                             Text="← Trang trước" OnClick="lbPrev_Click" />
             <span><asp:Literal ID="ltTrang" runat="server" /></span>
-            <asp:LinkButton ID="lbNext" runat="server" CssClass="btn btn-nho"
+            <asp:LinkButton ID="lbNext" runat="server" CssClass="tp-btn tp-btn-small"
                             Text="Trang sau →" OnClick="lbNext_Click" />
         </asp:Panel>
     </div>

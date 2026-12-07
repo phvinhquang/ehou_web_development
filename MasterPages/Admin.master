@@ -7,7 +7,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">Khu quản trị</asp:ContentPlaceHolder></title>
-    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/vendor/bootstrap.min.css") %>" />
+    <link rel="stylesheet" href="<%= ResolveUrl("~/Static/css/site.css") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/css/site.css") %>" />
     <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
 </head>
 <body class="admin-body">
@@ -15,13 +16,14 @@
 
     <header class="admin-head">
         <a class="brand" href="<%= ResolveUrl("~/Default.aspx") %>">
-            <span class="brand-mark">TP</span>
+            <span class="brand-mark"><img src="<%= ResolveUrl("~/Static/images/logo.png") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/images/logo.png") %>" alt="" width="44" height="44" /></span>
             <span class="brand-text"><strong>Khu quản trị</strong></span>
         </a>
         <div class="admin-acc">
+            <span class="avatar-chip"><asp:Literal ID="ltChuCaiDau" runat="server" /></span>
             <asp:Literal ID="ltNguoiDung" runat="server" />
-            <a class="btn btn-ghost" href="<%= ResolveUrl("~/Default.aspx") %>">Xem website</a>
-            <a class="btn btn-ghost" href="<%= ResolveUrl("~/Logout.aspx") %>">Đăng xuất</a>
+            <a class="tp-btn tp-btn-ghost" href="<%= ResolveUrl("~/Default.aspx") %>">Xem website</a>
+            <a class="tp-btn tp-btn-ghost" href="<%= ResolveUrl("~/Logout.aspx") %>">Đăng xuất</a>
         </div>
     </header>
 
@@ -29,26 +31,54 @@
         <%-- Menu chi hien muc hop voi vai tro. Day CHI la tien loi cho nguoi
              dung, KHONG phai bien phap an toan: duong dan toi trang bi an van
              go tay duoc, nen moi trang quan tri tu kiem quyen o dau vong doi
-             trang. --%>
+             trang. Trang thai active duoc JS (site.js) gan theo URL hien tai,
+             khong them ham code-behind moi. --%>
         <nav class="admin-nav" aria-label="Menu quản trị">
-            <asp:HyperLink ID="mnDonHang" runat="server"
-                           NavigateUrl="~/Admin/QLDonHang.aspx">Đơn hàng</asp:HyperLink>
-            <asp:HyperLink ID="mnLienHe" runat="server"
-                           NavigateUrl="~/Admin/QLLienHe.aspx">Liên hệ</asp:HyperLink>
-            <asp:HyperLink ID="mnSanPham" runat="server"
-                           NavigateUrl="~/Admin/QLSanPham.aspx">Sản phẩm</asp:HyperLink>
-            <asp:HyperLink ID="mnLoaiSanPham" runat="server"
-                           NavigateUrl="~/Admin/QLLoaiSanPham.aspx">Loại sản phẩm</asp:HyperLink>
-            <asp:HyperLink ID="mnLinhVuc" runat="server"
-                           NavigateUrl="~/Admin/QLLinhVuc.aspx">Lĩnh vực</asp:HyperLink>
-            <asp:HyperLink ID="mnTrangTinh" runat="server"
-                           NavigateUrl="~/Admin/QLTrangTinh.aspx">Trang giới thiệu</asp:HyperLink>
-            <asp:HyperLink ID="mnTin" runat="server"
-                           NavigateUrl="~/Admin/QLTin.aspx">Tin tức</asp:HyperLink>
-            <asp:HyperLink ID="mnBaoCao" runat="server"
-                           NavigateUrl="~/Admin/BaoCaoBanHang.aspx">Báo cáo</asp:HyperLink>
-            <asp:HyperLink ID="mnNguoiDung" runat="server"
-                           NavigateUrl="~/Admin/QLNguoiDung.aspx">Tài khoản</asp:HyperLink>
+            <asp:HyperLink ID="mnDonHang" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLDonHang.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9a2 2 0 0 1 0-4h18a2 2 0 0 1 0 4 2 2 0 0 0 0 4 2 2 0 0 1 0 4H3a2 2 0 0 1 0-4 2 2 0 0 0 0-4Z" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span>Đơn hàng</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnLienHe" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLLienHe.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span>Liên hệ</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnSanPham" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLSanPham.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 7.5L12 3 3 7.5l9 4.5 9-4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 7.5V16l9 4.5 9-4.5V7.5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12v8.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span>Sản phẩm</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnLoaiSanPham" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLLoaiSanPham.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Loại sản phẩm</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnLinhVuc" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLLinhVuc.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="1.6"/></svg>
+                <span>Lĩnh vực</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnTrangTinh" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLTrangTinh.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h8l4 4v14H7V3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 11h6M9 15h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Trang giới thiệu</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnTin" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLTin.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h12v14H4z" stroke="currentColor" stroke-width="1.6"/><path d="M16 9h4v10H8v-2" stroke="currentColor" stroke-width="1.6"/><path d="M7 9h6M7 12h6M7 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Tin tức</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnBaoCao" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/BaoCaoBanHang.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Báo cáo</span>
+            </asp:HyperLink>
+            <asp:HyperLink ID="mnNguoiDung" runat="server" CssClass="admin-nav-item"
+                           NavigateUrl="~/Admin/QLNguoiDung.aspx">
+                <svg class="admin-nav-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 19c0-3 3-5.2 6.5-5.2s6.5 2.2 6.5 5.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 8.3a3 3 0 110 5.9M18 13.8c2 .5 3.5 2 3.5 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Tài khoản</span>
+            </asp:HyperLink>
         </nav>
 
         <main class="admin-main">
@@ -57,6 +87,41 @@
     </div>
 
     <asp:ContentPlaceHolder ID="ScriptContent" runat="server" />
+
+    <script src="<%= ResolveUrl("~/Static/js/vendor/bootstrap.bundle.min.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Static/js/site.js") %>?v=<%= WebApp.Helpers.VersionHelper.Ver("~/Static/js/site.js") %>"></script>
+
+    <script>
+    /* Menu hamburger KHU QUAN TRI tren man hinh nho. Tim cac thanh dieu huong quan tri, chen mot
+       nut "Menu" truoc thanh dau tien va bat/tat lop nav-open cho tat ca. Lop
+       js-nav chi duoc dat sau khi nut da chen, de khong JS thi menu van hien. */
+    (function () {
+        var navs = document.querySelectorAll(
+            'nav.admin-nav, nav.qt-ben, nav.menu, .admin-sidebar nav, .admin-tabs nav');
+        if (!navs.length || !document.addEventListener) return;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-label', 'Mở menu điều hướng');
+        btn.innerHTML = '&#9776; Menu';
+        navs[0].parentNode.insertBefore(btn, navs[0]);
+
+        for (var i = 0; i < navs.length; i++) navs[i].className += ' nav-nhom';
+        document.documentElement.className += ' js-nav';
+
+        btn.addEventListener('click', function () {
+            var mo = btn.getAttribute('aria-expanded') !== 'true';
+            btn.setAttribute('aria-expanded', mo ? 'true' : 'false');
+            btn.setAttribute('aria-label', mo ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+            for (var j = 0; j < navs.length; j++) {
+                if (mo) navs[j].className += ' nav-open';
+                else navs[j].className = navs[j].className.replace(/\s*nav-open\b/g, '');
+            }
+        });
+    })();
+    </script>
 </form>
 </body>
 </html>

@@ -10,11 +10,11 @@
         Nội dung giới thiệu lĩnh vực nhận thẻ HTML và đi qua bộ lọc danh sách
         trắng trước khi lưu.</p>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="card-head"><h2>Danh sách</h2></div>
         <div class="table-scroll">
             <asp:GridView ID="gvLinhVuc" runat="server" AutoGenerateColumns="false"
@@ -47,10 +47,10 @@
                     <asp:TemplateField HeaderText="">
                         <ItemStyle CssClass="giua" />
                         <ItemTemplate>
-                            <asp:LinkButton ID="lbSua" runat="server" CssClass="btn btn-nho"
+                            <asp:LinkButton ID="lbSua" runat="server" CssClass="tp-btn tp-btn-small"
                                             Text="Sửa" CommandName="Sua"
                                             CommandArgument='<%# Eval("MaLinhVuc") %>' />
-                            <asp:LinkButton ID="lbXoa" runat="server" CssClass="btn btn-nho btn-nguy"
+                            <asp:LinkButton ID="lbXoa" runat="server" CssClass="tp-btn tp-btn-small tp-btn-danger"
                                             Text="Xóa" CommandName="Xoa"
                                             CommandArgument='<%# Eval("MaLinhVuc") %>'
                                             OnClientClick="return confirm('Xóa lĩnh vực này? Lĩnh vực còn sản phẩm sẽ chỉ bị tắt kích hoạt.');" />
@@ -61,15 +61,15 @@
         </div>
     </div>
 
-    <div class="card">
+    <div class="tp-card">
         <div class="card-head">
             <h2><asp:Literal ID="ltTieuDeForm" runat="server" Text="Thêm lĩnh vực" /></h2>
-            <asp:Button ID="btnBoQua" runat="server" CssClass="btn btn-nho"
+            <asp:Button ID="btnBoQua" runat="server" CssClass="tp-btn tp-btn-small"
                         Text="Thêm mới" CausesValidation="false"
                         OnClick="btnBoQua_Click" />
         </div>
 
-        <asp:ValidationSummary ID="vsLV" runat="server" CssClass="alert alert-error"
+        <asp:ValidationSummary ID="vsLV" runat="server" CssClass="tp-alert tp-alert-error"
                                ValidationGroup="vgLV" DisplayMode="BulletList"
                                HeaderText="Vui lòng kiểm tra lại:" />
 
@@ -77,7 +77,7 @@
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtTen"
                            CssClass="lbl" Text="Tên lĩnh vực *" />
-                <asp:TextBox ID="txtTen" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtTen" runat="server" CssClass="tp-input"
                              MaxLength="150" />
                 <asp:RequiredFieldValidator runat="server" ControlToValidate="txtTen"
                     ValidationGroup="vgLV" Display="None"
@@ -87,7 +87,7 @@
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtDuongDan"
                            CssClass="lbl" Text="Đường dẫn" />
-                <asp:TextBox ID="txtDuongDan" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtDuongDan" runat="server" CssClass="tp-input"
                              MaxLength="180" />
                 <span class="help">Bỏ trống thì tự sinh từ tên.</span>
             </div>
@@ -95,7 +95,7 @@
             <div class="form-group rong">
                 <asp:Label runat="server" AssociatedControlID="txtMoTaNgan"
                            CssClass="lbl" Text="Mô tả ngắn" />
-                <asp:TextBox ID="txtMoTaNgan" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtMoTaNgan" runat="server" CssClass="tp-input"
                              TextMode="MultiLine" MaxLength="400" />
                 <span class="help">Hiện trên thẻ lĩnh vực ở trang chủ. Văn bản thuần.</span>
             </div>
@@ -104,13 +104,13 @@
                 <asp:Label runat="server" AssociatedControlID="txtNoiDung"
                            CssClass="lbl" Text="Nội dung giới thiệu (HTML)" />
                 <asp:TextBox ID="txtNoiDung" runat="server"
-                             CssClass="form-control editor-area" TextMode="MultiLine" />
+                             CssClass="tp-input editor-area" TextMode="MultiLine" />
             </div>
 
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtThuTu"
                            CssClass="lbl" Text="Thứ tự" />
-                <asp:TextBox ID="txtThuTu" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtThuTu" runat="server" CssClass="tp-input"
                              TextMode="Number" Text="0" />
             </div>
 
@@ -121,7 +121,7 @@
         </div>
 
         <div class="form-actions">
-            <asp:Button ID="btnLuu" runat="server" CssClass="btn btn-primary"
+            <asp:Button ID="btnLuu" runat="server" data-mot-lan="" CssClass="tp-btn tp-btn-primary"
                         Text="Lưu" ValidationGroup="vgLV" OnClick="btnLuu_Click" />
         </div>
     </div>

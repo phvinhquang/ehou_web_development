@@ -9,8 +9,22 @@ namespace WebApp.BLL
     /// <summary>Xac thuc va quan ly tai khoan.</summary>
     public static class UserBLL
     {
-        public static UserModel Login(string username, string password,
-                                      out string error)
+        public static UserModel Login(string username, string password, out string error)
+        {
+            string biKhoa;
+            if (DangNhapThrottle.BiKhoa(username, out biKhoa))
+            {
+                error = biKhoa;
+                return null;
+            }
+
+            UserModel user = LoginKhongGioiHan(username, password, out error);
+            if (user == null) DangNhapThrottle.GhiThatBai(username);
+            else DangNhapThrottle.GhiThanhCong(username);
+            return user;
+        }
+
+        private static UserModel LoginKhongGioiHan(string username, string password, out string error)
         {
             error = string.Empty;
 
@@ -32,16 +46,16 @@ namespace WebApp.BLL
                 return null;
             }
 
-            if (!user.IsActive)
-            {
-                error = "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.";
-                return null;
-            }
-
             if (!SecurityHelper.VerifyPassword(password, user.PasswordSalt,
                                                user.PasswordHash))
             {
                 error = "Tài khoản hoặc mật khẩu không đúng.";
+                return null;
+            }
+
+            if (!user.IsActive)
+            {
+                error = "Tài khoản đã bị khóa. Vui lòng liên hệ quản trị viên.";
                 return null;
             }
 
@@ -204,6 +218,48 @@ namespace WebApp.BLL
             }
 
             return UserDAL.SetActive(userId, isActive) > 0;
+        }
+
+        /// <summary>
+        /// Doi mat khau. BAT BUOC kiem lai mat khau CU: khong co phep kiem do thi
+        /// mot may tinh bo quen giua chung con phien dang nhap la du de nguoi khac
+        /// chiem han tai khoan. Sinh salt MOI moi lan doi, khong dung lai salt cu.
+        /// </summary>
+        public static bool DoiMatKhau(int userId, string cu, string moi, out string error)
+        {
+            error = string.Empty;
+
+            UserModel u = UserDAL.GetById(userId);
+            if (u == null)
+            {
+                error = "Không tìm thấy tài khoản.";
+                return false;
+            }
+
+            if (!SecurityHelper.VerifyPassword(cu, u.PasswordSalt, u.PasswordHash))
+            {
+                error = "Mật khẩu hiện tại không đúng.";
+                return false;
+            }
+
+            if (!ValidationHelper.IsStrongPassword(moi))
+            {
+                error = "Mật khẩu mới phải từ 6 ký tự trở lên và có cả chữ lẫn số.";
+                return false;
+            }
+
+            try
+            {
+                string salt = SecurityHelper.GenerateSalt();
+                UserDAL.DoiMatKhau(userId, SecurityHelper.HashPassword(moi, salt), salt);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                WebApp.Helpers.LogHelper.Loi(ex);
+                error = "Không đổi được mật khẩu.";
+                return false;
+            }
         }
     }
 }

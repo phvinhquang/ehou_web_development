@@ -53,7 +53,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 pnlTrang.Visible = false;
                 ShowLoi("Không tải được nội dung trang. Vui lòng thử lại sau.");
             }

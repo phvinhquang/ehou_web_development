@@ -62,7 +62,7 @@ namespace WebApp.Admin
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 ShowMessage("Không tải được đơn hàng.", false);
             }
         }
@@ -128,7 +128,7 @@ namespace WebApp.Admin
                     TrangThai = tt,
                     Nhan = huy ? "Hủy đơn"
                                : "Chuyển sang: " + DonHangBLL.TenTrangThai(tt),
-                    Lop = huy ? "btn btn-nguy" : "btn btn-primary",
+                    Lop = huy ? "tp-btn tp-btn-danger" : "tp-btn tp-btn-primary",
                     Hoi = "return confirm('"
                           + (huy ? "Hủy đơn hàng này? Tồn kho sẽ được trả lại."
                                  : "Chuyển đơn sang trạng thái "
@@ -182,7 +182,7 @@ namespace WebApp.Admin
         private void ShowMessage(string message, bool success)
         {
             pnlMessage.Visible = true;
-            pnlMessage.CssClass = success ? "alert alert-ok" : "alert alert-error";
+            pnlMessage.CssClass = success ? "tp-alert tp-alert-ok" : "tp-alert tp-alert-error";
             ltMessage.Text = ValidationHelper.Clean(message);
         }
     }

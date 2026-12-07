@@ -8,11 +8,11 @@
     <div class="card-head" style="margin:0 0 18px; border:1px solid var(--vien);
                                   border-radius:var(--goc);">
         <h1>Đơn <asp:Literal ID="ltMaDon" runat="server" /></h1>
-        <a class="btn btn-nho" href="<%= ResolveUrl("~/Admin/QLDonHang.aspx") %>">
+        <a class="tp-btn tp-btn-small" href="<%= ResolveUrl("~/Admin/QLDonHang.aspx") %>">
             ← Về danh sách</a>
     </div>
 
-    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+    <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
         <asp:Literal ID="ltMessage" runat="server" />
     </asp:Panel>
 
@@ -20,7 +20,7 @@
         <div class="gio-layout">
 
             <div>
-                <div class="card">
+                <div class="tp-card">
                     <div class="card-head">
                         <h2>Thông tin đơn</h2>
                         <asp:Literal ID="ltTrangThai" runat="server" Mode="PassThrough" />
@@ -45,13 +45,13 @@
                     </table>
 
                     <asp:Panel ID="pnlLyDoHuy" runat="server" Visible="false"
-                               CssClass="alert alert-error">
+                               CssClass="tp-alert tp-alert-error">
                         <strong>Lý do hủy:</strong>
                         <asp:Literal ID="ltLyDoHuy" runat="server" />
                     </asp:Panel>
                 </div>
 
-                <div class="card">
+                <div class="tp-card">
                     <div class="card-head"><h2>Sản phẩm trong đơn</h2></div>
                     <div class="table-scroll">
                         <asp:Repeater ID="rptChiTiet" runat="server">
@@ -88,7 +88,7 @@
 
             <div>
                 <%-- ---------------- Doi trang thai ---------------- --%>
-                <asp:Panel ID="pnlThaoTac" runat="server" CssClass="card">
+                <asp:Panel ID="pnlThaoTac" runat="server" CssClass="tp-card">
                     <div class="card-head"><h2>Xử lý đơn</h2></div>
 
                     <p class="help">Đơn chỉ đi được theo đúng quy trình. Các bước
@@ -112,7 +112,7 @@
                         <div class="form-group" style="margin-top:12px;">
                             <asp:Label runat="server" AssociatedControlID="txtLyDo"
                                        CssClass="lbl" Text="Lý do hủy (bắt buộc khi hủy đơn)" />
-                            <asp:TextBox ID="txtLyDo" runat="server" CssClass="form-control"
+                            <asp:TextBox ID="txtLyDo" runat="server" CssClass="tp-input"
                                          TextMode="MultiLine" MaxLength="500"
                                          placeholder="Ví dụ: khách đổi kế hoạch, hết hàng..." />
                         </div>
@@ -120,13 +120,13 @@
                 </asp:Panel>
 
                 <asp:Panel ID="pnlKetThuc" runat="server" Visible="false"
-                           CssClass="card">
+                           CssClass="tp-card">
                     <div class="card-head"><h2>Xử lý đơn</h2></div>
                     <p>Đơn đã kết thúc, không còn thao tác nào.</p>
                 </asp:Panel>
 
                 <%-- ---------------- Nhat ky ---------------- --%>
-                <div class="card">
+                <div class="tp-card">
                     <div class="card-head"><h2>Nhật ký trạng thái</h2></div>
                     <p class="help">Do trigger <code>trg_DonHang_AfterUpdate</code>
                        tự ghi, không do mã ứng dụng ghi.</p>

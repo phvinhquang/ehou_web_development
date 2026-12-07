@@ -67,7 +67,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 ShowMessage("Không tra cứu được đơn hàng. Vui lòng thử lại.", false);
             }
         }
@@ -100,7 +100,7 @@ namespace WebApp.Pages
         private void ShowMessage(string message, bool success)
         {
             pnlMessage.Visible = true;
-            pnlMessage.CssClass = success ? "alert alert-ok" : "alert alert-error";
+            pnlMessage.CssClass = success ? "tp-alert tp-alert-ok" : "tp-alert tp-alert-error";
             ltMessage.Text = ValidationHelper.Clean(message);
         }
     }

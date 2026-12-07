@@ -71,7 +71,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 pnlSanPham.Visible = false;
                 ShowMessage("Không tải được sản phẩm. Vui lòng thử lại sau.", false);
                 return false;
@@ -159,7 +159,7 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
             }
         }
 
@@ -192,7 +192,7 @@ namespace WebApp.Pages
         private void ShowMessage(string message, bool success)
         {
             pnlMessage.Visible = true;
-            pnlMessage.CssClass = success ? "alert alert-ok" : "alert alert-error";
+            pnlMessage.CssClass = success ? "tp-alert tp-alert-ok" : "tp-alert tp-alert-error";
             ltMessage.Text = ValidationHelper.Clean(message);
         }
     }

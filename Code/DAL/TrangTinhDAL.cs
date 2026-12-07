@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using WebApp.Helpers;
@@ -77,7 +77,7 @@ namespace WebApp.DAL
 
         public static int Update(TrangTinhModel m)
         {
-            return DBConnection.ExecuteNonQuery(
+            object n = DBConnection.ExecuteScalar(
                 "sp_TrangTinh_Update", CommandType.StoredProcedure,
                 DBConnection.Param("@MaTrang", m.MaTrang),
                 DBConnection.Param("@TieuDe", m.TieuDe),
@@ -86,13 +86,17 @@ namespace WebApp.DAL
                 DBConnection.Param("@ThuTu", m.ThuTu),
                 DBConnection.Param("@HienMenu", m.HienMenu),
                 DBConnection.Param("@KichHoat", m.KichHoat));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
 
         public static int Delete(int ma)
         {
-            return DBConnection.ExecuteNonQuery(
+            object n = DBConnection.ExecuteScalar(
                 "sp_TrangTinh_Delete", CommandType.StoredProcedure,
                 DBConnection.Param("@MaTrang", ma));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
 
         private static TrangTinhModel Map(DataRow r)

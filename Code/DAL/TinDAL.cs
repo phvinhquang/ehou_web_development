@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -96,13 +96,15 @@ namespace WebApp.DAL
 
         public static int UpdateChuyenMuc(ChuyenMucTinModel m)
         {
-            return DBConnection.ExecuteNonQuery(
+            object n = DBConnection.ExecuteScalar(
                 "sp_ChuyenMucTin_Update", CommandType.StoredProcedure,
                 DBConnection.Param("@MaChuyenMuc", m.MaChuyenMuc),
                 DBConnection.Param("@TenChuyenMuc", m.TenChuyenMuc),
                 DBConnection.Param("@DuongDan", m.DuongDan),
                 DBConnection.Param("@ThuTu", m.ThuTu),
                 DBConnection.Param("@KichHoat", m.KichHoat));
+
+            return n == null || n == DBNull.Value ? 0 : Convert.ToInt32(n);
         }
 
         public static bool DeleteChuyenMuc(int ma, out string thongBao)

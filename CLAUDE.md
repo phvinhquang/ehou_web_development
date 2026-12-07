@@ -9,6 +9,34 @@ Claude là **người hướng dẫn**, không phải người làm hộ. Ưu ti
 Đọc thêm `docs/huong-dan-agent-hoc-aspnet.md`: phong cách học của người dùng, kiến thức Bài 4–8 đã học,
 những điểm người dùng từng hiểu nhầm, lỗi trong giáo trình.
 
+## ĐẦU MỖI SESSION: HỎI NGƯỜI DÙNG ĐANG Ở MÁY NÀO
+
+Người dùng chạy dự án trên **2 máy**, cả hai dùng SQL Server cài local nhưng **khác kiểu instance**
+(chi tiết ở mục "Môi trường của người dùng"). Chuỗi kết nối sai instance → web báo
+*"A network-related or instance-specific error…"*.
+
+Vì vậy, **trước khi làm việc gì liên quan tới chạy web / CSDL**, Claude phải:
+
+1. **Hỏi** người dùng đang dùng máy nào (Máy A – instance mặc định `.`, hay Máy B – `.\SQLEXPRESS`).
+   Không tự đoán. Có thể kiểm tra thêm bằng `Get-Service MSSQL*` để xác nhận, nhưng vẫn hỏi.
+2. **Chỉnh `Data Source`** của chuỗi kết nối `AppDB` trong `Web.config` cho khớp máy đó
+   (người dùng đã cho phép sẵn việc sửa riêng dòng này — đây là ngoại lệ của quy tắc "không sửa code").
+   Chỉ đổi phần `Data Source=...`, giữ nguyên tên `AppDB` và các phần còn lại.
+3. Dùng **đúng `-S`** tương ứng cho mọi lệnh `sqlcmd` trong session đó.
+4. Báo lại ngắn gọn: đang ở máy nào, `Data Source` hiện là gì.
+5. `git pull` (máy kia có thể đã push), rồi đọc **`docs/NHAT_KY_PHIEN.md`** — mục trên cùng là phiên gần nhất,
+   phần "Còn dở / việc tiếp theo" là chỗ làm tiếp. Tóm tắt 1–2 câu cho người dùng.
+
+Cuối phiên, khi người dùng nói "Đóng phiên" / "Kết thúc phiên"… → dùng skill **`close-session`**
+(`.claude/skills/close-session/SKILL.md`): ghi nhật ký phiên, commit, push.
+
+| Máy | `Data Source` trong `Web.config` | `sqlcmd -S` |
+|---|---|---|
+| Máy A — SQL Server instance mặc định (`MSSQLSERVER`) | `.` | `-S .` |
+| Máy B — SQL Server Express (`SQLEXPRESS`) | `.\SQLEXPRESS` | `-S .\SQLEXPRESS` |
+
+Bản **nộp bài** luôn phải là `Data Source=.` (yêu cầu của đề).
+
 ## Chế độ mặc định: GIẢI THÍCH, KHÔNG SỬA CODE
 
 - **Mặc định KHÔNG sửa file trong dự án** (`.aspx`, `.cs`, `.sql`, `Web.config`, `.csproj`).
@@ -45,12 +73,13 @@ những điểm người dùng từng hiểu nhầm, lỗi trong giáo trình.
 | Bài | Khái niệm | Xem ở đâu trong dự án |
 |---|---|---|
 | 4 | Vòng đời trang, `IsPostBack`, Request/Response | mọi `Page_Load`; `Request.QueryString` ở `Pages/ChiTiet*.aspx.cs`; `AuthGuard.ChuyenHuong` |
-| 5 | Session, Web.config, Forms auth | `GioHangBLL` (giỏ hàng trong Session), `AuthGuard`, `BasePage`, `Web.config` |
+| 5 | Session, Web.config, Forms auth, Global.asax | `GioHangBLL` (giỏ hàng trong Session), `AuthGuard`, `BasePage`, `Web.config`; `Global.asax.cs` (`Application_Error` → `LogHelper`) |
 | 6 | Server control, Validator, `AutoPostBack` | `Pages/LienHe.aspx`, `Register.aspx` (CompareValidator), DropDownList lọc ở `Admin/QL*.aspx` |
 | 7 | GridView, `RowCommand`, `Sorting`, `RowDataBound` | `Admin/QLSanPham`, `QLNguoiDung` (sắp xếp), `QLLoaiSanPham` (RowDataBound), `GridHelper` |
 | 8 | Repeater | `Default.aspx`, `MasterPages/Site.master`, `Admin/ChiTietDon.aspx` |
 
-Dự án **không dùng**: DataList, DetailsView, FormView, CustomValidator, `ItemDataBound`, `Application[...]`, `Global.asax`.
+Dự án **không dùng**: DataList, DetailsView, FormView, CustomValidator, `ItemDataBound`, `Application[...]`.
+(`Global.asax` **có** dùng, nhưng chỉ `Application_Error`; không có `Application_Start`, `Session_Start/End`.)
 Hỏi về những phần này → giải thích bằng ví dụ nhỏ ngoài dự án, nói rõ là dự án không có.
 
 ### Khi được yêu cầu sửa code
@@ -63,8 +92,18 @@ tóm tắt kèm `file:dòng`, hướng dẫn tự kiểm tra, và giải thích 
 
 ## Môi trường của người dùng (đã xác nhận)
 
-Windows 10, Visual Studio Community 2026, .NET Framework 4.8, IIS Express, SQL Server 2025 instance mặc định (`.`),
-CSDL `WebCongTyDB` đã tạo kèm dữ liệu mẫu. Đăng nhập `admin` / `Admin123` (mật khẩu các tài khoản khác chưa rõ).
+Chung cho cả 2 máy: Visual Studio Community 2026, .NET Framework 4.8, IIS Express, SQL Server 2025 cài local,
+CSDL `WebCongTyDB` đã tạo kèm dữ liệu mẫu. **Đầu session phải hỏi đang ở máy nào** (xem mục ở đầu file).
+
+| | Máy A | Máy B |
+|---|---|---|
+| SQL Server | Instance **mặc định** (`MSSQLSERVER`) | **Express**, instance có tên `SQLEXPRESS` (không có instance mặc định) |
+| `Data Source` | `.` | `.\SQLEXPRESS` |
+| Dịch vụ (đang để Manual) | `Start-Service MSSQLSERVER` | `Start-Service 'MSSQL$SQLEXPRESS'` |
+| Visual Studio / MSBuild | Theo ghi chép cũ: `C:\Program Files\Microsoft Visual Studio\18\Community` (chưa xác nhận lại) | `F:\Visual Studio` |
+| Hệ điều hành | Theo ghi chép cũ: Windows 10 | Windows 11 |
+
+Tài khoản mẫu (giống nhau ở cả 2 máy): `admin` / `Admin123`, `nv01`, `nv02` / `NhanVien123`, `kh01`, `kh02` / `KhachHang123`.
 
 ## Tài liệu cho người học (`docs/`)
 
@@ -72,6 +111,7 @@ CSDL `WebCongTyDB` đã tạo kèm dữ liệu mẫu. Đăng nhập `admin` / `A
 - `02_KIEN_TRUC.md` — kiến trúc, luồng xử lý, CSDL
 - `03_HUONG_DAN_SUA_DOI.md` — công thức sửa đổi thường gặp + checklist
 - `huong-dan-agent-hoc-aspnet.md` — hồ sơ học tập (do người dùng cung cấp)
+- `NHAT_KY_PHIEN.md` — nhật ký từng phiên làm việc (mới nhất ở trên), do skill `close-session` ghi
 
 Khi kiến thức trong docs sai lệch với code (thêm bảng, trang, vai trò…) → cập nhật docs tương ứng.
 
@@ -79,7 +119,12 @@ Khi kiến thức trong docs sai lệch với code (thêm bảng, trang, vai tr�
 
 - ASP.NET **Web Forms**, .NET Framework **4.8**, C#; project kiểu cũ (`WebCongTy.csproj`, không phải SDK-style).
 - ADO.NET thuần (`System.Data.SqlClient`) + **SQL Server**; mọi truy vấn đi qua **stored procedure**.
-- Không NuGet, không jQuery, không JS framework. CSS duy nhất: `Static/css/site.css`.
+- Không NuGet, không jQuery. Giao diện do `Static/css/site.css` quyết định (class tự đặt, tiền tố `tp-`: `tp-btn`,
+  `tp-input`, `tp-card`, `tp-alert`…). Bootstrap 5 có nhúng (`Static/css/vendor`, `Static/js/vendor` — file cục bộ,
+  không tải từ Internet) nhưng gần như **không dùng class của Bootstrap**; chủ yếu đóng vai trò reset CSS.
+  JS tự viết: `Static/js/site.js`. Link CSS/JS gắn `?v=` qua `VersionHelper.Ver(...)` để trình duyệt không giữ bản cũ.
+- Lỗi được ghi ra `App_Data/Logs/yyyy-MM-dd.log` qua `LogHelper.Loi(ex)` — trong `catch` dùng hàm này,
+  **không** dùng `Debug.WriteLine`, và không hiện `ex.Message` cho người dùng.
 - Chạy bằng IIS Express từ Visual Studio (cấu hình `http://localhost:52311/`).
 
 ## Kiến trúc (bắt buộc giữ)
@@ -121,10 +166,15 @@ Quy tắc:
 - Mỗi trang gồm 3 file: `X.aspx`, `X.aspx.cs`, `X.aspx.designer.cs`. Thêm control có `runat="server"` + `ID`
   vào markup → phải khai báo field tương ứng trong `.designer.cs` (VS tự sinh nếu sửa trong designer).
 - Namespace: `WebApp`, `WebApp.Pages`, `WebApp.Admin`, `WebApp.BLL`, `WebApp.DAL`, `WebApp.Models`, `WebApp.Helpers`.
-- Connection string tên **`AppDB`**, `Data Source=.` — không ghi tên máy cá nhân.
+- Connection string tên **`AppDB`**. Bản **nộp bài**: `Data Source=.` — không ghi tên máy cá nhân.
+  Khi chạy: `Data Source` tuỳ máy (Máy A `.`, Máy B `.\SQLEXPRESS` — xem mục đầu file). Nhắc người dùng
+  đưa về `Data Source=.` trước khi nộp.
 - `Web.config`: giữ `compilation debug="false"` khi nộp bài.
 - **Encoding**: file `.sql` phải là UTF-8 **có BOM** (thiếu BOM → tiếng Việt thành ký tự rác khi chạy sqlcmd).
   Không để file bị lặp BOM (`EF BB BF EF BB BF`) — lỗi này từng làm `.csproj` không mở được.
+  Mức độ: file XML (`.csproj`, `Web.config`) → hỏng hẳn; `.aspx`/`.master` → ký tự lạ trước `<!DOCTYPE>`, trình
+  duyệt vào quirks mode; `.cs` → vẫn build được (compiler coi U+FEFF là khoảng trắng) nhưng gây nhiễu git diff.
+  Hiện các tệp `*.designer.cs` đang bị lặp BOM (vô hại khi build) — nên xoá BOM thừa khi có dịp.
 - Sửa SQL: thêm/sửa bảng ở `01_CreateDatabase.sql`, SP ở `02_StoredProcedures.sql`, dữ liệu mẫu ở `03_SeedData.sql`.
   Với CSDL đang có dữ liệu, ưu tiên viết script `ALTER` / `CREATE OR ALTER PROCEDURE` riêng thay vì chạy lại 01.
 
@@ -132,14 +182,15 @@ Quy tắc:
 
 Build (kiểm tra biên dịch, không cần mở VS):
 ```powershell
-& "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" WebCongTy.csproj /t:Build /p:Configuration=Debug /v:minimal /nologo
+# Máy B (Máy A: thay bằng đường dẫn VS của máy A — xem bảng "Môi trường")
+& "F:\Visual Studio\MSBuild\Current\Bin\MSBuild.exe" WebCongTy.csproj /t:Build /p:Configuration=Debug /v:minimal /nologo
 ```
 
-Tạo lại CSDL (CẦN hỏi người dùng trước — sẽ xoá dữ liệu):
+Tạo lại CSDL (CẦN hỏi người dùng trước — sẽ xoá dữ liệu). `-S` theo máy: Máy A `.`, Máy B `.\SQLEXPRESS`:
 ```powershell
-sqlcmd -S . -E -C -i Database\01_CreateDatabase.sql
-sqlcmd -S . -E -C -i Database\02_StoredProcedures.sql
-sqlcmd -S . -E -C -i Database\03_SeedData.sql
+sqlcmd -S .\SQLEXPRESS -E -C -i Database\01_CreateDatabase.sql
+sqlcmd -S .\SQLEXPRESS -E -C -i Database\02_StoredProcedures.sql
+sqlcmd -S .\SQLEXPRESS -E -C -i Database\03_SeedData.sql
 ```
 
 Không có unit test. Kiểm tra = build thành công + chạy thử trên trình duyệt theo vai trò (Admin / NhanVien / KhachHang / khách vãng lai).

@@ -5,10 +5,10 @@
 
 <asp:Content ID="cMain" ContentPlaceHolderID="MainContent" runat="server">
 
-    <div class="card" style="max-width:760px; margin:0 auto;">
+    <div class="tp-card" style="max-width:760px; margin:0 auto;">
         <div class="card-head"><h1>Tra cứu đơn hàng</h1></div>
 
-        <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="alert">
+        <asp:Panel ID="pnlMessage" runat="server" Visible="false" CssClass="tp-alert">
             <asp:Literal ID="ltMessage" runat="server" />
         </asp:Panel>
 
@@ -16,13 +16,13 @@
             <div class="form-group">
                 <asp:Label runat="server" AssociatedControlID="txtMaDon"
                            CssClass="lbl" Text="Mã đơn hàng" />
-                <asp:TextBox ID="txtMaDon" runat="server" CssClass="form-control"
+                <asp:TextBox ID="txtMaDon" runat="server" CssClass="tp-input"
                              MaxLength="20" placeholder="Ví dụ: DH260902ABCD1234" />
                 <span class="help">Mã đơn được hiển thị ngay sau khi bạn đặt hàng.
                     Không cần đăng nhập để tra cứu.</span>
             </div>
             <div class="form-actions">
-                <asp:Button ID="btnTraCuu" runat="server" CssClass="btn btn-primary"
+                <asp:Button ID="btnTraCuu" runat="server" CssClass="tp-btn tp-btn-primary"
                             Text="Tra cứu" OnClick="btnTraCuu_Click" />
             </div>
         </asp:Panel>
@@ -31,7 +31,7 @@
     <%-- ---------------- Ket qua ---------------- --%>
     <asp:Panel ID="pnlKetQua" runat="server" Visible="false"
                Style="max-width:760px; margin:18px auto 0;">
-        <div class="card">
+        <div class="tp-card">
             <div class="card-head">
                 <h2>Đơn <asp:Literal ID="ltMaDon" runat="server" /></h2>
                 <asp:Literal ID="ltTrangThai" runat="server" Mode="PassThrough" />
@@ -53,12 +53,12 @@
             </table>
 
             <asp:Panel ID="pnlLyDoHuy" runat="server" Visible="false"
-                       CssClass="alert alert-error">
+                       CssClass="tp-alert tp-alert-error">
                 <strong>Lý do hủy:</strong> <asp:Literal ID="ltLyDoHuy" runat="server" />
             </asp:Panel>
         </div>
 
-        <div class="card">
+        <div class="tp-card">
             <div class="card-head"><h2>Sản phẩm trong đơn</h2></div>
             <div class="table-scroll">
                 <asp:Repeater ID="rptChiTiet" runat="server">
@@ -86,7 +86,7 @@
                 khi công ty cập nhật giá niêm yết.</p>
         </div>
 
-        <div class="card">
+        <div class="tp-card">
             <div class="card-head"><h2>Tình trạng xử lý</h2></div>
             <asp:Repeater ID="rptLichSu" runat="server">
                 <HeaderTemplate><ul class="timeline"></HeaderTemplate>

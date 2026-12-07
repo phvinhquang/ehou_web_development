@@ -43,9 +43,9 @@ namespace WebApp.Pages
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine(ex);
+                WebApp.Helpers.LogHelper.Loi(ex);
                 pnlMessage.Visible = true;
-                pnlMessage.CssClass = "alert alert-error";
+                pnlMessage.CssClass = "tp-alert tp-alert-error";
                 ltMessage.Text = ValidationHelper.Clean(
                     "Không tải được danh sách đơn hàng. Vui lòng thử lại.");
             }
