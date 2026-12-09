@@ -734,6 +734,90 @@ textarea.tp-input {
   min-height: 120px;
   resize: vertical;
 }
+/* O mat khau co nut hien/an (Login, Register, DoiMatKhau).
+   .pw-wrap boc o nhap de nut .pw-toggle nam DE LEN mep phai cua o (absolute),
+   thay vi roi xuong dong duoi. Icon nao hien do JS doi aria-pressed quyet dinh. */
+.pw-wrap {
+  position: relative;
+  display: block;
+}
+.pw-wrap .tp-input {
+  padding-right: 44px; /* chua cho cho nut, chu go vao khong chui duoi icon */
+}
+.pw-wrap .tp-input::-ms-reveal {
+  display: none; /* Edge co san nut "mat" rieng - an di de khong bi 2 nut */
+}
+.pw-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background: transparent;
+  color: var(--tp-muted);
+  cursor: pointer;
+}
+.pw-toggle:hover {
+  color: var(--tp-navy);
+}
+.pw-toggle:focus-visible {
+  outline: 2px solid var(--tp-blue);
+  outline-offset: -2px;
+}
+.pw-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.pw-toggle .icon-eye-off,
+.pw-toggle[aria-pressed="true"] .icon-eye {
+  display: none;
+}
+.pw-toggle[aria-pressed="true"] .icon-eye-off {
+  display: block;
+}
+/* asp:CheckBox CssClass="form-check" sinh ra:
+     <span class="form-check"><input type="checkbox"><label>...</label></span>
+   Bootstrap .form-check chi dung dung khi input co class form-check-input
+   (asp:CheckBox khong gan duoc) nen o tick bi thut le. Them vao do, quy tac
+   ".form-group label { display:block }" o tren day nhan xuong dong duoi o tick.
+   Hai quy tac duoi dat lai: o tick va chu nam tren mot hang. */
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  margin: 0;
+  padding-left: 0;
+}
+.form-check input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--tp-orange);
+  cursor: pointer;
+}
+.form-group .form-check label {
+  display: inline;
+  margin: 0;
+  color: var(--tp-text);
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+}
+/* Dong chu nho giai thich duoi o nhap / o tick */
+.form-hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--tp-muted);
+  font-size: 12px;
+}
 .filter-bar .form-group:last-child .tp-btn {
   width: 100%;
 }
@@ -976,6 +1060,17 @@ textarea.tp-input {
   color: var(--tp-navy);
   font-size: 13px;
 }
+/* Cot tien / so luong: can phai va dung chu so deu rong (tabular-nums)
+   de cac con so thang hang theo hang don vi. Dung o QLDonHang, BaoCaoBanHang,
+   ChiTietDon, TraCuuDon (ItemStyle CssClass="so" / "giua" hoac <td class>). */
+.grid td.so {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.grid td.giua {
+  text-align: center;
+}
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -1088,6 +1183,18 @@ textarea.tp-input {
   gap: 12px;
   color: #fff;
 }
+/* Nut "ghost" (nen trong suot) mac dinh chu mau navy - dat tren header navy
+   thi chu bien mat. Tren header Admin: chu trang + vien mo; hover thi nen trang
+   chu navy. Phai ghi ro :hover vi .tp-btn:hover cung do uu tien voi quy tac nay. */
+.admin-head .tp-btn-ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.admin-head .tp-btn-ghost:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--tp-navy);
+}
 .avatar-chip {
   display: grid;
   place-items: center;
@@ -1136,6 +1243,73 @@ textarea.tp-input {
 .admin-main .tp-card {
   box-shadow: var(--tp-shadow);
 }
+/* Bang so tong quan (4 o dau trang QLDonHang, BaoCaoBanHang).
+   Vien trai doi mau theo y nghia: canh = cho xu ly, tot = xong, nguy = huy. */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi {
+  padding: 15px 17px;
+  background: var(--tp-bg);
+  border: 1px solid var(--tp-border);
+  border-left: 4px solid var(--tp-blue);
+  border-radius: var(--tp-radius);
+  box-shadow: var(--tp-shadow);
+}
+.kpi b {
+  display: block;
+  font-size: 1.625rem;
+  line-height: 1.1;
+  color: var(--tp-navy);
+  font-variant-numeric: tabular-nums;
+}
+.kpi span {
+  color: var(--tp-muted);
+  font-size: 13px;
+}
+.kpi.canh {
+  border-left-color: var(--tp-orange);
+}
+.kpi.tot {
+  border-left-color: var(--tp-success);
+}
+.kpi.nguy {
+  border-left-color: var(--tp-danger);
+}
+/* Nhat ky trang thai don: duong doc + cham tron o moi moc.
+   Dung chung cho Admin/ChiTietDon va trang khach Pages/TraCuuDon. */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 15px 22px;
+  border-left: 2px solid var(--tp-border);
+}
+.timeline li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  background: var(--tp-orange);
+  border: 2px solid var(--tp-bg);
+  border-radius: 50%;
+}
+.timeline .khi {
+  color: var(--tp-muted);
+  font-size: 13px;
+}
 /* Responsive */
 @media (max-width: 1100px) {
   .head-in {
@@ -1171,6 +1345,9 @@ textarea.tp-input {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .filter-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1445,6 +1622,9 @@ textarea.tp-input {
   }
 }
 @media (max-width: 480px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .wrap {
     width: min(100% - 24px, 1320px);
   }

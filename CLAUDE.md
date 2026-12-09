@@ -100,8 +100,8 @@ CSDL `WebCongTyDB` đã tạo kèm dữ liệu mẫu. **Đầu session phải h�
 | SQL Server | Instance **mặc định** (`MSSQLSERVER`) | **Express**, instance có tên `SQLEXPRESS` (không có instance mặc định) |
 | `Data Source` | `.` | `.\SQLEXPRESS` |
 | Dịch vụ (đang để Manual) | `Start-Service MSSQLSERVER` | `Start-Service 'MSSQL$SQLEXPRESS'` |
-| Visual Studio / MSBuild | Theo ghi chép cũ: `C:\Program Files\Microsoft Visual Studio\18\Community` (chưa xác nhận lại) | `F:\Visual Studio` |
-| Hệ điều hành | Theo ghi chép cũ: Windows 10 | Windows 11 |
+| Visual Studio / MSBuild | `C:\Program Files\Microsoft Visual Studio\18\Community` (đã build thử 09/12) | `F:\Visual Studio` |
+| Hệ điều hành | Windows 10 Home | Windows 11 |
 
 Tài khoản mẫu (giống nhau ở cả 2 máy): `admin` / `Admin123`, `nv01`, `nv02` / `NhanVien123`, `kh01`, `kh02` / `KhachHang123`.
 
