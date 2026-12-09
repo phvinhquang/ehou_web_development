@@ -5,6 +5,41 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 ---
 
+## 2026-12-09 — Máy A — Tạo lại CSDL, bổ sung CSS thiếu, học server control (cụm 1–3)
+
+**Đã làm**
+- Máy A: xác nhận `Data Source=.`, build OK với VS ở `C:\Program Files\Microsoft Visual Studio\18\Community`
+  (đã cập nhật bảng "Môi trường" trong `CLAUDE.md`).
+- CSDL Máy A là bản cũ (thiếu `sp_User_DoiMatKhau`, chỉ 15 sản phẩm) → theo yêu cầu người dùng, **xoá và tạo lại**
+  bằng 01 → 02 → 03. Giờ: 69 SP, 24 sản phẩm (đều có ảnh), giống Máy B.
+- `Static/css/site.css` (+180 dòng, commit `dcc2560`, không sửa markup/JS):
+  `.kpi*`, `.grid td.so/.giua`, `.timeline` (lấy từ bản cũ `eb9a5ca`, đổi biến màu cũ sang `--tp-*`);
+  `.pw-wrap/.pw-toggle`, `.form-check`, `.form-hint`; `.admin-head .tp-btn-ghost` (chữ nút "Xem website"/"Đăng xuất"
+  trên header Admin trước bị chìm vào nền navy). Người dùng đã chụp ảnh trước/sau.
+- Học (chỉ giải thích): server control là gì; `ValidationSummary` (DisplayMode, custom bằng CSS);
+  Panel vs PlaceHolder, `DefaultButton` (chỉ có ở `Panel` và `<form>`); thẻ thuộc tính (`Columns`, `ItemStyle`,
+  `ItemTemplate`); luồng `DataSource` + `DataBind()` → `<%# Eval("Cot") %>` trong `.aspx`.
+- Thống kê 22 loại server control dự án dùng, chia 5 cụm; **đã giảng cụm 1–3**:
+  1. Hiển thị (Literal, Label, Panel, PlaceHolder, HyperLink) — 2. Nhập liệu (TextBox, DropDownList+ListItem,
+  CheckBox, HiddenField, FileUpload) — 3. Nút & Master (Button, LinkButton, ContentPlaceHolder, Content).
+
+**Phát hiện / quyết định của người dùng**
+- Người dùng muốn học theo **cụm ~5 control/lần**, mỗi control tóm tắt chức năng + cách dùng, có ví dụ `file:dòng`.
+- **Nghi lỗi (chưa chạy thử)**: `Login.aspx` không có `DefaultButton` → nhấn Enter ở ô mật khẩu có thể kích hoạt
+  nút Tìm kiếm `btnTimKiem` ở header (`Site.master:55`) thay vì Đăng nhập. Sửa: bọc form trong
+  `<asp:Panel DefaultButton="btnLogin">` như `Register.aspx:23` — để người dùng tự làm như bài tập.
+- Còn class chưa có CSS (ít ảnh hưởng): `auth-page`, `page-title`, `auth-sub`, `form-foot`, `card-wide`,
+  `error-code`, `error-message`, `topbar-hotline`, `admin-nav-ico`, `sh-dong`, `tin-dong`, `tp-alert-info`,
+  `bulk-bar`, `editor-area`. `.tp-alert ul/li` cũng chưa có CSS.
+
+**Còn dở / việc tiếp theo**
+- [ ] Giảng tiếp **cụm 4 – Validation** (RequiredFieldValidator, RegularExpressionValidator, CompareValidator,
+      ValidationSummary) và **cụm 5 – Danh sách** (GridView, BoundField, TemplateField, Repeater).
+- [ ] Thử nhấn Enter ở trang Đăng nhập; nếu đúng lỗi → hướng dẫn người dùng tự thêm Panel `DefaultButton`.
+- [ ] (Tuỳ chọn) CSS cho các class còn thiếu ở trên (QLSanPham `bulk-bar`, trang soạn nội dung `editor-area`…).
+
+---
+
 ## 2026-12-07 — Máy B — Thay code cũ bằng bản mới, cập nhật docs, tạo skill đóng phiên
 
 **Đã làm**
@@ -38,9 +73,8 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 - 29 tệp `*.designer.cs` bị lặp BOM (vô hại khi build; chỉ nguy hiểm nếu lan sang `.csproj`/`Web.config`/`.aspx`).
 
 **Còn dở / việc tiếp theo**
-- [ ] Viết CSS cho nút hiện/ẩn mật khẩu + checkbox "Ghi nhớ" (người dùng chưa chọn: chỉ sửa phần này, hay bổ sung
-      toàn bộ ~28 class thiếu — nhóm "mất khi viết lại" có thể lấy từ `site.css` bản cũ trong lịch sử git, commit `eb9a5ca`).
-- [ ] Mở thử các trang Admin (BaoCaoBanHang, QLDonHang, ChiTietDon) và TraCuuDon để xác nhận lỗi giao diện.
+- [x] Viết CSS cho nút hiện/ẩn mật khẩu + checkbox "Ghi nhớ" (xong 2026-12-09, commit `dcc2560`).
+- [x] Mở thử các trang Admin (BaoCaoBanHang, QLDonHang, ChiTietDon) và TraCuuDon để xác nhận lỗi giao diện (xong 2026-12-09).
 - [ ] (Tuỳ chọn) Xoá BOM thừa ở 29 tệp `*.designer.cs`.
-- [ ] Xác nhận lại thông tin Máy A trong `CLAUDE.md` (đường dẫn Visual Studio, Windows 10) khi dùng máy đó.
+- [x] Xác nhận lại thông tin Máy A trong `CLAUDE.md` (đường dẫn Visual Studio, Windows 10) khi dùng máy đó.
 - [ ] `Web.config` đang `debug="true"` (từ code mới) — đổi `false` nếu sau này dùng làm bản nộp.
