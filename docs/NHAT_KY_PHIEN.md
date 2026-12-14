@@ -5,6 +5,36 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 ---
 
+## 2026-12-14 — Máy A — Học xong cụm 4–5 server control, SQL ALTER/UPDATE, quy trình tạo trang mới
+
+**Đã làm** (chỉ hỏi đáp, không sửa code)
+- Ôn lại: `asp:Content` ↔ `ContentPlaceHolder`, DropDownList, HiddenField (`hdnAnh` ở `ThemSanPham`);
+  chọn nhiều → `ListBox SelectionMode="Multiple"` / `CheckBoxList` (dự án không dùng).
+- **Cụm 4 – Validation**: Required/RegularExpression/Compare/ValidationSummary (mẫu `Register.aspx`);
+  đủ 7 `Operator` của CompareValidator + bẫy thiếu `Type`; "phải chứa chữ X" → RegularExpressionValidator `.*X.*`;
+  `ValidationGroup` (vì sao cần: nút Tìm ở `Site.master:55` thuộc nhóm mặc định); `Page` là property kế thừa.
+- **Cụm 5 – Danh sách**: GridView, BoundField, TemplateField, Repeater (`QLLoaiSanPham.aspx`, `Default.aspx`);
+  `<%# %>` chỉ chứa 1 biểu thức, so với `<%= %>`/`<% %>`; quy tắc khi nào cần `HtmlEncode`.
+- SQL: `ALTER TABLE ADD/DROP/ALTER COLUMN` (bẫy DROP khi có constraint), `CREATE OR ALTER PROCEDURE`,
+  `UPDATE` (DML vs DDL, bẫy quên `WHERE`). Ví dụ thêm cột `XuatXu` cho sản phẩm: 13 chỗ cần sửa
+  SQL → Model → DAL (`ThamSo`, `Map` dùng `Chu()`) → BLL → `ThemSanPham` → `ChiTietSanPham`.
+- Quy trình tạo trang mới (ví dụ Admin `ThongKeLoai`: SP → DAL → BLL → 3 file trang → `.csproj` → menu `Admin.master`).
+
+**Phát hiện / quyết định của người dùng**
+- VS Máy A **thiếu template "Web Form"** trong Add New Item → dùng cách chép trang có sẵn (Ctrl+C/V
+  `BaoCaoBanHang.aspx`, Rename, sửa tay `CodeBehind`/`Inherits`/tên class ở `.cs` và `.designer.cs`).
+  Hoặc cài thêm qua VS Installer (".NET Framework project and item templates").
+- `02_StoredProcedures.sql` dùng `CREATE PROCEDURE` → không chạy lại được trên CSDL đang có; sửa SP thì
+  vừa sửa file 02, vừa chạy riêng `CREATE OR ALTER`.
+- Người dùng ghi nhớ: commit `03ed79b` = code bản mới **trước** khi bổ sung CSS (`dcc2560`), dùng để revert khi cần.
+
+**Còn dở / việc tiếp theo**
+- [ ] (Tuỳ chọn) Người dùng tự làm thử: trang `Admin/ThongKeLoai` hoặc thêm cột `XuatXu` — Claude hướng dẫn từng bước.
+- [ ] Đào sâu GridView Bài 7: `RowCommand`, `RowDataBound`, `Sorting`.
+- [ ] Thử nhấn Enter ở trang Đăng nhập (lỗi nghi ngờ `DefaultButton`, xem phiên 09/12) — cần `Start-Service MSSQLSERVER`.
+
+---
+
 ## 2026-12-09 — Máy A — Tạo lại CSDL, bổ sung CSS thiếu, học server control (cụm 1–3)
 
 **Đã làm**
@@ -33,8 +63,8 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
   `bulk-bar`, `editor-area`. `.tp-alert ul/li` cũng chưa có CSS.
 
 **Còn dở / việc tiếp theo**
-- [ ] Giảng tiếp **cụm 4 – Validation** (RequiredFieldValidator, RegularExpressionValidator, CompareValidator,
-      ValidationSummary) và **cụm 5 – Danh sách** (GridView, BoundField, TemplateField, Repeater).
+- [x] Giảng tiếp **cụm 4 – Validation** (RequiredFieldValidator, RegularExpressionValidator, CompareValidator,
+      ValidationSummary) và **cụm 5 – Danh sách** (GridView, BoundField, TemplateField, Repeater). (xong 2026-12-14)
 - [ ] Thử nhấn Enter ở trang Đăng nhập; nếu đúng lỗi → hướng dẫn người dùng tự thêm Panel `DefaultButton`.
 - [ ] (Tuỳ chọn) CSS cho các class còn thiếu ở trên (QLSanPham `bulk-bar`, trang soạn nội dung `editor-area`…).
 
