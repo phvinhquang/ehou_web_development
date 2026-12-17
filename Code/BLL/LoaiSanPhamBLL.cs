@@ -27,6 +27,11 @@ namespace WebApp.BLL
             return LoaiSanPhamDAL.GetAllTable(chiKichHoat);
         }
 
+        public static DataTable ThongKe()
+        {
+            return LoaiSanPhamDAL.ThongKe();
+        }
+
         /// <summary>Chi cac loai GOC - dung cho o chon loai cha.</summary>
         public static List<LoaiSanPhamModel> GetGoc()
         {

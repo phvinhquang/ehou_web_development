@@ -370,6 +370,21 @@ BEGIN
 END
 GO
 
+CREATE PROCEDURE sp_LoaiSanPham_ThongKe
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SELECT lsp.MaLoai,
+           lsp.TenLoai,
+           COUNT(sp.MaSanPham)                                AS SoLuong,
+           SUM(CASE WHEN sp.TrangThai = 2 THEN 1 ELSE 0 END)  AS DangBan,
+           ISNULL(SUM(sp.TonKho), 0)                          AS TonKho
+    FROM   tblLoaiSanPham AS lsp
+           LEFT JOIN tblSanPham AS sp ON lsp.MaLoai = sp.MaLoai
+    GROUP BY lsp.MaLoai, lsp.TenLoai;
+END
+GO
+
 CREATE PROCEDURE sp_LoaiSanPham_GetById
     @MaLoai INT
 AS

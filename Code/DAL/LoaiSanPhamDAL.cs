@@ -30,6 +30,12 @@ namespace WebApp.DAL
                 DBConnection.Param("@ChiKichHoat", chiKichHoat));
         }
 
+        public static DataTable ThongKe()
+        {
+            return DBConnection.ExecuteDataTable("sp_LoaiSanPham_ThongKe", CommandType.StoredProcedure);
+
+        }
+
         public static LoaiSanPhamModel GetById(int ma)
         {
             DataTable dt = DBConnection.ExecuteDataTable(
@@ -128,5 +134,7 @@ namespace WebApp.DAL
                       : (r["MaLoaiCha"] == DBNull.Value ? 0 : 1)
             };
         }
+
+   
     }
 }

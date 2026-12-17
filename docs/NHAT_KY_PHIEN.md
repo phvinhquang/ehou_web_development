@@ -5,6 +5,32 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 ---
 
+## 2026-12-17 — Máy B — Bắt đầu tạo trang Admin/ThongKeLoai: xong SQL, DAL, BLL
+
+**Đã làm** (người dùng tự viết, Claude nhận xét)
+- SP `sp_LoaiSanPham_ThongKe` (không tham số): `LEFT JOIN` tblLoaiSanPham ↔ tblSanPham, `GROUP BY MaLoai, TenLoai`,
+  cột `SoLuong` (COUNT), `DangBan` (`SUM(CASE WHEN TrangThai = 2 ...)`), `TonKho` (`ISNULL(SUM(...), 0)`).
+  Đã tạo trong CSDL Máy B và thêm vào `Database/02_StoredProcedures.sql` (sau `sp_LoaiSanPham_GetAll`).
+- `LoaiSanPhamDAL.ThongKe()` và `LoaiSanPhamBLL.ThongKe()` trả `DataTable` (theo mẫu `BaoCaoDAL`: báo cáo
+  không cần Model). Build OK.
+- Học kèm: `DB_NAME()`, `ON` phải là điều kiện, quy tắc `GROUP BY` (SQL Server không suy luận theo khoá chính),
+  `CASE` vs `IF...ELSE`/`IIF`, `ISNULL`, `GO` và bẫy `EXEC` lọt vào thân SP, Add → Class (VS sinh namespace
+  `WebApp.Code.DAL` → phải sửa thành `WebApp.DAL`), Format Document (Ctrl+K, Ctrl+D).
+- Mục GridView Bài 7 (`RowCommand`, `RowDataBound`, `Sorting`): người dùng xác nhận đã xong.
+
+**Phát hiện / quyết định của người dùng**
+- VS Máy B bị treo (devenv ~2,6 GB), End task không được → đã tắt bằng `taskkill /F /T /PID ...`.
+- Học theo kiểu tự viết từng bước, **không đưa đáp án ngay**, chỉ gợi ý chỗ sai.
+
+**Còn dở / việc tiếp theo**
+- [ ] Bước 4: tạo trang `Admin/ThongKeLoai` (Add New Item → *Web Form with Master Page* → `Admin.master`;
+      đổi kế thừa sang `BasePage`, namespace `WebApp.Admin`, `RequireRole` Admin đầu `Page_Load`, GridView
+      `DataSource = LoaiSanPhamBLL.ThongKe()`; kiểm tra 3 file có trong `.csproj`).
+- [ ] Bước 5: thêm link menu ở `MasterPages/Admin.master` (gần `BaoCaoBanHang`, dòng ~73), rồi chạy thử bằng `admin`.
+- [ ] Trên Máy A: CSDL chưa có SP mới → chạy riêng `CREATE OR ALTER PROCEDURE sp_LoaiSanPham_ThongKe` (`-S .`).
+
+---
+
 ## 2026-12-14 — Máy A — Học xong cụm 4–5 server control, SQL ALTER/UPDATE, quy trình tạo trang mới
 
 **Đã làm** (chỉ hỏi đáp, không sửa code)
@@ -30,7 +56,7 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 **Còn dở / việc tiếp theo**
 - [ ] (Tuỳ chọn) Người dùng tự làm thử: trang `Admin/ThongKeLoai` hoặc thêm cột `XuatXu` — Claude hướng dẫn từng bước.
-- [ ] Đào sâu GridView Bài 7: `RowCommand`, `RowDataBound`, `Sorting`.
+- [x] Đào sâu GridView Bài 7: `RowCommand`, `RowDataBound`, `Sorting`. (người dùng xác nhận xong 2026-12-17)
 - [ ] Thử nhấn Enter ở trang Đăng nhập (lỗi nghi ngờ `DefaultButton`, xem phiên 09/12) — cần `Start-Service MSSQLSERVER`.
 
 ---
