@@ -1286,7 +1286,7 @@ CREATE PROCEDURE sp_DonHang_GetByKhachHang
 AS
 BEGIN
     SET NOCOUNT ON;
-    SELECT MaDonHang, MaDonHienThi, HoTen, DienThoai, DiaChiGiao,
+    SELECT MaDonHang, MaKhachHang, MaDonHienThi, HoTen, DienThoai, DiaChiGiao,
            TongTien, TrangThai, LyDoHuy, NgayDat, NgayCapNhat,
            SoMatHang, TongSoLuong
     FROM   vw_DonHangTongHop
