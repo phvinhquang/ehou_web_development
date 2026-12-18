@@ -5,6 +5,33 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 ---
 
+## 2026-12-18 (chiều) — Máy A — Học kiểm tra role, ViewState, Session
+
+**Đã làm** (chỉ hỏi đáp, không sửa code)
+- **Role**: `tblUser.Role` → `UserBLL.Login` → `AuthGuard.SignIn` ghi `Session["Role"]` (`AuthGuard.cs:90-93`)
+  → đọc qua `CurrentRole`/`IsAdmin`/`IsNhanVien`/`IsKhachHang`/`IsQuanLy`. Chặn trang = `RequireRole`
+  (`AuthGuard.cs:215`: chưa đăng nhập → Login, sai role → `Error.aspx?code=403`); `Is...` chỉ để ẩn/hiện giao diện.
+- **ViewState**: ô ẩn `__VIEWSTATE`, ASP.NET tự sinh (cần `<form runat="server">` ở master), chỉ viết code trong
+  `.cs`. Mẫu property bọc `ViewState["Ma"]` (`QLLoaiSanPham.aspx.cs:13-17`, `MaDangSua`): 4 chỗ khai báo/ghi/đọc/xoá.
+  5 vấn đề: mất khi rời trang, đọc được nhưng không sửa được (MAC), phình to (`EnableViewState="false"`),
+  `DataBind` ngoài `!IsPostBack`, `ViewStateUserKey` chống CSRF trong `BasePage.OnInit`.
+- **C# property**: get/set gộp một khối; `X = ...` gọi set, chỗ khác gọi get; tên property ≠ khoá chuỗi.
+- **Session**: tạo/ghi/đọc (`as string ?? ""`, kiểm `null` trước khi ép `int`), `Remove`/`Clear`/`Abandon`,
+  lưu object (`GioHangBLL.cs:35-40`), `timeout="60"` (`Web.config:31`); trong trang `Session[...]`, ngoài trang
+  `HttpContext.Current.Session[...]` (hoặc biến `ctx` tự khai báo).
+
+**Phát hiện / quyết định của người dùng**
+- Người dùng chốt: ViewState = giữ giá trị qua các PostBack **của một trang**, sang trang khác là mất.
+- Người dùng quen Java (biến + hàm get/set riêng) → property C# lúc đầu thấy lạ.
+
+**Còn dở / việc tiếp theo**
+- [ ] (Tuỳ chọn) Thử nghiệm: đưa `LoadData()` ra ngoài `if (!IsPostBack)` ở `QLLoaiSanPham`, bấm "Sửa" xem lỗi
+      gì, rồi hoàn tác.
+- [ ] Thử `nv01`/`kh01` gõ thẳng `/Admin/ThongKeLoai.aspx` → phải bị chuyển trang (403 / Login).
+- [ ] Vẫn còn: dọn `Admin/ThongKeLoai.aspx.cs` (comment cũ, `using WebApp.Pages;`) — xem mục sáng 18/12.
+
+---
+
 ## 2026-12-18 — Máy A — Hoàn thành trang Admin/ThongKeLoai + link menu
 
 **Đã làm** (người dùng tự viết, Claude kiểm tra + build)
@@ -28,11 +55,11 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
   `Admin.master.designer.cs` được VS sinh lại → hết lặp BOM ở file này.
 
 **Còn dở / việc tiếp theo**
-- [ ] **Chiều 18/12: học logic kiểm tra role** (`AuthGuard.RequireRole/RequireLogin`, `IsAdmin`, `BasePage`,
+- [x] **Chiều 18/12: học logic kiểm tra role** (`AuthGuard.RequireRole/RequireLogin`, `IsAdmin`, `BasePage`,
       ẩn menu ≠ chặn quyền; thử `nv01`/`kh01` vào `Admin/ThongKeLoai.aspx`).
-- [ ] **Chiều 18/12: học ViewState** — vấn đề thường gặp, cách dùng (`ViewState[...]`, `EnableViewState`,
+- [x] **Chiều 18/12: học ViewState** — vấn đề thường gặp, cách dùng (`ViewState[...]`, `EnableViewState`,
       `ViewStateUserKey` trong `BasePage`).
-- [ ] Dọn `Admin/ThongKeLoai.aspx.cs`: xoá comment cũ (`DocNgay`, `TopSanPham`…) và `using WebApp.Pages;`;
+- [ ] (chuyển sang mục chiều 18/12) Dọn `Admin/ThongKeLoai.aspx.cs`: xoá comment cũ (`DocNgay`, `TopSanPham`…) và `using WebApp.Pages;`;
       (tuỳ chọn) cột `TenLoai` bỏ căn giữa, viết hoa lại `<Columns>/<ItemStyle>/<ItemTemplate>`.
 - [ ] Máy B: chưa có trang mới → `git pull` rồi build; SP đã có sẵn ở CSDL Máy B.
 
