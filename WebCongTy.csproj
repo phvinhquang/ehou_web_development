@@ -140,6 +140,13 @@
     <Compile Include="Admin\ThemTin.aspx.designer.cs">
       <DependentUpon>ThemTin.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Admin\ThongKeLoai.aspx.cs">
+      <DependentUpon>ThongKeLoai.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\ThongKeLoai.aspx.designer.cs">
+      <DependentUpon>ThongKeLoai.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Code\BLL\BaoCaoBLL.cs" />
     <Compile Include="Code\BLL\DonHangBLL.cs" />
     <Compile Include="Code\BLL\GioHangBLL.cs" />
@@ -321,6 +328,7 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin\ThongKeLoai.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Admin\BaoCaoBanHang.aspx" />
     <Content Include="Admin\ChiTietDon.aspx" />

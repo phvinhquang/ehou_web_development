@@ -67,6 +67,7 @@ namespace WebApp.MasterPages
             mnTin.Visible = admin;
             mnBaoCao.Visible = admin;
             mnNguoiDung.Visible = admin;
+            mnThongKeLoai.Visible = admin;
         }
     }
 }

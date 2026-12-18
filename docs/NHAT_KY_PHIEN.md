@@ -5,6 +5,39 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 ---
 
+## 2026-12-18 — Máy A — Hoàn thành trang Admin/ThongKeLoai + link menu
+
+**Đã làm** (người dùng tự viết, Claude kiểm tra + build)
+- CSDL Máy A: tạo `sp_LoaiSanPham_ThongKe` bằng `CREATE OR ALTER` (chạy trong DBeaver).
+- Trang mới `Admin/ThongKeLoai.aspx` (+ `.cs`, `.designer.cs`, đã có trong `WebCongTy.csproj`): kế thừa `BasePage`,
+  `RequireRole(RoleAdmin)`, `LoadData()` → `gvThongKeLoaiSanPham` (5 `TemplateField`), panel trống
+  `pnlThongKeLoaiSanPham`, `ShowMessage` chép từ `BaoCaoBanHang`. Người dùng đã chạy lên web OK.
+- Menu: `mnThongKeLoai` trong `MasterPages/Admin.master` (sau "Báo cáo") + field trong `.designer.cs` +
+  `mnThongKeLoai.Visible = admin` trong `AnMucKhongDuQuyen()` (`Admin.master.cs`).
+- Học kèm: vì sao DBeaver (JDBC) cần TCP/IP còn sqlcmd/ASP.NET dùng Shared Memory; xem `.csproj` dạng chữ
+  (Unload Project → Edit Project File); 3 khối dữ liệu của `BaoCaoBanHang` (KPI = `DataRow` gán tay, bảng =
+  `DataTable` + `DataBind`); `Eval("TenCot")` sai chỉ lỗi lúc chạy, không lỗi lúc build.
+
+**Phát hiện / quyết định của người dùng**
+- Máy A: đã cài thêm template **Web Form** cho VS (mục "thiếu template" ở phiên 14/12 không còn đúng).
+- Máy A: SQL Server **tắt TCP/IP** → DBeaver không kết nối được; cần bật trong SQL Server Configuration Manager
+  (Protocols for MSSQLSERVER → TCP/IP → Enable, restart dịch vụ). Chưa rõ người dùng đã bật chưa.
+- VS Máy A đôi khi **không tự sinh lại `.designer.cs`** (thẻ con GridView bị đổi thành chữ thường `<columns>`)
+  → thêm field tay; menu "Convert to Web Application" không thấy trong VS 2026.
+- `Admin.master` bị Format Document (thụt lề lại toàn file) → diff lớn nhưng chỉ thêm 1 `HyperLink`.
+  `Admin.master.designer.cs` được VS sinh lại → hết lặp BOM ở file này.
+
+**Còn dở / việc tiếp theo**
+- [ ] **Chiều 18/12: học logic kiểm tra role** (`AuthGuard.RequireRole/RequireLogin`, `IsAdmin`, `BasePage`,
+      ẩn menu ≠ chặn quyền; thử `nv01`/`kh01` vào `Admin/ThongKeLoai.aspx`).
+- [ ] **Chiều 18/12: học ViewState** — vấn đề thường gặp, cách dùng (`ViewState[...]`, `EnableViewState`,
+      `ViewStateUserKey` trong `BasePage`).
+- [ ] Dọn `Admin/ThongKeLoai.aspx.cs`: xoá comment cũ (`DocNgay`, `TopSanPham`…) và `using WebApp.Pages;`;
+      (tuỳ chọn) cột `TenLoai` bỏ căn giữa, viết hoa lại `<Columns>/<ItemStyle>/<ItemTemplate>`.
+- [ ] Máy B: chưa có trang mới → `git pull` rồi build; SP đã có sẵn ở CSDL Máy B.
+
+---
+
 ## 2026-12-17 — Máy B — Bắt đầu tạo trang Admin/ThongKeLoai: xong SQL, DAL, BLL
 
 **Đã làm** (người dùng tự viết, Claude nhận xét)
@@ -23,11 +56,11 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 - Học theo kiểu tự viết từng bước, **không đưa đáp án ngay**, chỉ gợi ý chỗ sai.
 
 **Còn dở / việc tiếp theo**
-- [ ] Bước 4: tạo trang `Admin/ThongKeLoai` (Add New Item → *Web Form with Master Page* → `Admin.master`;
+- [x] Bước 4: tạo trang `Admin/ThongKeLoai` (Add New Item → *Web Form with Master Page* → `Admin.master`;
       đổi kế thừa sang `BasePage`, namespace `WebApp.Admin`, `RequireRole` Admin đầu `Page_Load`, GridView
       `DataSource = LoaiSanPhamBLL.ThongKe()`; kiểm tra 3 file có trong `.csproj`).
-- [ ] Bước 5: thêm link menu ở `MasterPages/Admin.master` (gần `BaoCaoBanHang`, dòng ~73), rồi chạy thử bằng `admin`.
-- [ ] Trên Máy A: CSDL chưa có SP mới → chạy riêng `CREATE OR ALTER PROCEDURE sp_LoaiSanPham_ThongKe` (`-S .`).
+- [x] Bước 5: thêm link menu ở `MasterPages/Admin.master` (gần `BaoCaoBanHang`, dòng ~73), rồi chạy thử bằng `admin`.
+- [x] Trên Máy A: CSDL chưa có SP mới → chạy riêng `CREATE OR ALTER PROCEDURE sp_LoaiSanPham_ThongKe` (`-S .`).
 
 ---
 
@@ -55,7 +88,7 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 - Người dùng ghi nhớ: commit `03ed79b` = code bản mới **trước** khi bổ sung CSS (`dcc2560`), dùng để revert khi cần.
 
 **Còn dở / việc tiếp theo**
-- [ ] (Tuỳ chọn) Người dùng tự làm thử: trang `Admin/ThongKeLoai` hoặc thêm cột `XuatXu` — Claude hướng dẫn từng bước.
+- [x] (Tuỳ chọn) Người dùng tự làm thử: trang `Admin/ThongKeLoai` hoặc thêm cột `XuatXu` — Claude hướng dẫn từng bước.
 - [x] Đào sâu GridView Bài 7: `RowCommand`, `RowDataBound`, `Sorting`. (người dùng xác nhận xong 2026-12-17)
 - [ ] Thử nhấn Enter ở trang Đăng nhập (lỗi nghi ngờ `DefaultButton`, xem phiên 09/12) — cần `Start-Service MSSQLSERVER`.
 
