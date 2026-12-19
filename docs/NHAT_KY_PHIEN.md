@@ -5,6 +5,39 @@ Mỗi phiên một mục, **mới nhất ở trên**. Ghi bởi skill `close-ses
 
 ---
 
+## 2026-12-19 — Máy B — Ghép trang Đăng nhập từ bản nhóm; học luồng Đổi mật khẩu, Quản lý người dùng
+
+**Đã làm**
+- So sánh bản nhóm `Desktop\4.IT15.056.N10.D10\...\SourceCode\WebCongTy` với repo (`diff -rq --strip-trailing-cr`):
+  chỉ khác 11 file; markup thay đổi duy nhất là **Login** (Pages/Admin giống hệt). Bản nhóm thiếu `ThongKeLoai`
+  và thiếu CSS `dcc2560` (kpi, timeline, cột so/giua).
+- Lấy `Login.aspx/.cs/.designer.cs` từ bản nhóm (2 cột banner + form, `Panel DefaultButton="btnLogin"`,
+  **bỏ nút "Đặt lại"** theo người dùng chốt); `site.css` chỉ thêm khối `.page-title`…`.auth-split` + responsive
+  480px, giữ `.pw-*`/`.form-check` của repo (`31e92fe`).
+- Sửa lỗi ghép `}` lệch ở `@media 480px` (banner bị ẩn mọi màn hình) + `.auth-banner-title { color:#fff }`
+  (lỗi có sẵn của bản nhóm: `h1,h2{color:navy}` đè màu kế thừa) (`18b0e12`). Người dùng đã xem: Login giống bản nhóm.
+- Học (hỏi đáp): file của cụm xác thực/phân quyền/tài khoản/khung giao diện; luồng **Đổi mật khẩu**
+  (`DoiMatKhau.aspx.cs` → `UserBLL.DoiMatKhau` → `sp_User_DoiMatKhau`); `DangNhapThrottle` (`AuthGuard.cs:308`);
+  luồng **QLNguoiDung** (Sorting + RowCommand `LenNhanVien`/`XuongKhachHang`/`DoiTrangThai`).
+
+**Phát hiện / quyết định của người dùng**
+- Máy B: **không còn ổ F:**, VS ở `C:\Program Files\Microsoft Visual Studio\18\Community` (đã sửa `CLAUDE.md`).
+- Chạy 2 project song song: cả hai cùng `IISUrl` `localhost:52311` → đổi cổng bản nhóm (Properties → Web) hoặc
+  chạy `iisexpress /path:... /port:52312`. Cookie đăng nhập dùng chung theo `localhost` → dùng InPrivate.
+- `DangNhapThrottle`: sai 5 lần / cửa sổ **cố định** 15 phút (tính từ lần sai đầu) → khoá 15 phút; IP 30 lần.
+  Login và Đổi mật khẩu **bộ đếm riêng** (khoá `username` vs `doimk-<UserID>`), chỉ đếm IP là chung. Lưu trong
+  RAM (`static Dictionary`), **không** lưu DB, không liên quan `IsActive`; F5/InPrivate không mất, chỉ mất khi
+  ứng dụng khởi động lại. Đổi mật khẩu đếm cả lần thất bại do mật khẩu mới yếu.
+- `IsActive=0` = Admin khoá (QLNguoiDung), kiểm ở `UserBLL.cs:56` và `BasePage.cs:90`; phiên Session đang mở
+  không bị đá ra ngay.
+
+**Còn dở / việc tiếp theo**
+- [ ] Thử nhấn Enter ở Login (giờ đã có `DefaultButton`) → phải đăng nhập, không nhảy sang Tìm kiếm.
+- [ ] (Tuỳ chọn) Thống nhất nhóm: bản nhóm nên lấy lại CSS `dcc2560` + `ThongKeLoai` từ repo này nếu dùng bản đó nộp.
+- [ ] Vẫn còn từ 18/12: dọn `Admin/ThongKeLoai.aspx.cs`; thử `nv01`/`kh01` vào `/Admin/ThongKeLoai.aspx`.
+
+---
+
 ## 2026-12-18 (chiều) — Máy A — Học kiểm tra role, ViewState, Session
 
 **Đã làm** (chỉ hỏi đáp, không sửa code)
