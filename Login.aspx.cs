@@ -67,14 +67,6 @@ namespace WebApp
             }
         }
 
-        protected void btnBoQua_Click(object sender, EventArgs e)
-        {
-            txtUsername.Text = string.Empty;
-            txtPassword.Text = string.Empty;
-            pnlError.Visible = false;
-            txtUsername.Focus();
-        }
-
         private void ShowError(string message)
         {
             pnlError.Visible = true;

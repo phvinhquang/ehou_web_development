@@ -803,7 +803,7 @@ textarea.tp-input {
   accent-color: var(--tp-orange);
   cursor: pointer;
 }
-.form-group .form-check label {
+.form-check label {
   display: inline;
   margin: 0;
   color: var(--tp-text);
@@ -997,6 +997,162 @@ textarea.tp-input {
 .card-narrow {
   max-width: 520px;
   margin: 14px auto 40px;
+}
+.page-title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tp-navy);
+}
+.auth-sub {
+  margin: 0 0 20px;
+  color: var(--tp-muted);
+  font-size: 14px;
+}
+/* Man hinh Dang nhap: the chia 2 cot (banner thuong hieu + form) tren nen
+   xam nhat. Chi ap dung khi co them class auth-split tren .auth-page, de
+   khong keo theo Register/DoiMatKhau dang dung .auth-page don gian. */
+.auth-split {
+  padding: 32px max(16px, calc((100% - 1320px) / 2)) 48px;
+  background: #f4f6f8;
+}
+.auth-split .auth-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.82fr 1fr;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12);
+  overflow: hidden;
+}
+.auth-banner {
+  position: relative;
+  padding: 44px 36px;
+  background: linear-gradient(165deg, var(--tp-navy), #0f172a 75%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.auth-banner-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(#fff 1px, transparent 1px),
+    linear-gradient(90deg, #fff 1px, transparent 1px);
+  background-size: 34px 34px;
+  pointer-events: none;
+}
+.auth-banner-content {
+  position: relative;
+  z-index: 1;
+}
+.auth-banner-kicker {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #fdba8c;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.auth-banner-title {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+.auth-banner-text {
+  margin: 0 0 28px;
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.auth-bullets {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.auth-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.auth-bullets svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 8px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--tp-orange);
+}
+.auth-form-pane {
+  padding: 48px 44px;
+}
+.input-icon-wrap {
+  position: relative;
+  display: block;
+}
+.input-icon-wrap .tp-input {
+  padding-left: 40px;
+}
+.input-icon-wrap .input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--tp-muted);
+  pointer-events: none;
+}
+.auth-split .tp-input:focus {
+  border-color: var(--tp-orange);
+  box-shadow: 0 0 0 3px rgba(217, 90, 25, 0.15);
+}
+.form-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 20px;
+}
+.hint-tip {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--tp-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tp-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+}
+.auth-forgot {
+  color: var(--tp-orange);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.auth-submit {
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+}
+.auth-split .form-foot {
+  margin-top: 18px;
+  text-align: center;
 }
 .help {
   display: block;
@@ -1720,6 +1876,12 @@ textarea.tp-input {
     gap: 10px;
     font-size: 12px;
   }
+  }
+  .auth-split .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-split .auth-banner {
+    display: none;
 }
 @media (prefers-reduced-motion: reduce) {
   *,
